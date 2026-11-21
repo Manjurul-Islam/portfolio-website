@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manjurul Islam - Product Designer for Websites, Apps &amp; SaaS</title>
+<meta name="description" content="Product designer for websites, mobile apps and SaaS. 6 apps shipped, 1.7M+ downloads. I design products people understand on the first try, and pay for.">
+<link rel="canonical" href="https://manjurul-portfolio.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manjurul-portfolio.vercel.app/">
+<meta property="og:site_name" content="Manjurul Islam">
+<meta property="og:title" content="Manjurul Islam - Product Designer for Websites, Apps &amp; SaaS">
+<meta property="og:description" content="Design the Butterfly Effect. Small design decisions that move sign-ups, retention and revenue.">
+<meta property="og:image" content="https://manjurul-portfolio.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manjurul Islam - Product Designer for Websites, Apps &amp; SaaS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Manjurul Islam - Product Designer for Websites, Apps &amp; SaaS">
+<meta name="twitter:description" content="Design the Butterfly Effect. Small design decisions that move sign-ups, retention and revenue.">
+<meta name="twitter:image" content="https://manjurul-portfolio.vercel.app/assets/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f3">
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem('theme');
+      var t = s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+      document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0f0f0e' : '#faf7f3';
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300&text=%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%8B&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/portrait.webp" type="image/webp">
+<link rel="preload" href="assets/fonts/coolvetica.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="loader" aria-hidden="true">
+  <p class="hello"><span class="hello__w" lang="en" dir="ltr">Hello</span><span class="hello__w" lang="bn" dir="ltr">হ্যালো</span><span class="hello__w" lang="ja" dir="ltr">こんにちは</span><span class="hello__w" lang="zh" dir="ltr">你好</span><span class="hello__w" lang="ar" dir="rtl">مرحبا</span><span class="hello__w" lang="es" dir="ltr">Hola</span><span class="hello__w" lang="ru" dir="ltr">Привет</span><span class="hello__w" lang="fr" dir="ltr">Bonjour</span><span class="hello__w" lang="it" dir="ltr">Ciao</span></p>
+  <span class="loader__bar"><i></i></span>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
+
+<!-- Floating pill nav -->
+<header class="nav" data-open="false">
+  <div class="nav__bar">
+    <a href="#top" class="nav__brand"><span class="dot"></span>Manju</a>
+    <div class="nav__actions">
+      <button class="theme" type="button" aria-label="Switch to dark mode" title="Toggle theme (T)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="moon-mask"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="theme__mask-c" cx="24" cy="0" r="6" fill="#000"/></mask>
+          <circle class="theme__core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-mask)"/>
+          <g class="theme__rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M4.6 19.4L6 18M18 6l1.4-1.4"/>
+          </g>
+        </svg>
+      </button>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="nav__panel" aria-label="Main">
+    <a href="#work" data-i="01">Work</a>
+    <a href="#services" data-i="02">Services</a>
+    <a href="#about" data-i="03">About</a>
+    <a href="#contact" data-i="04">Contact</a>
+    <div class="nav__foot">
+      <span>Open to Work</span>
+      <span class="nav__links"><a class="btn btn--nav btn--down" href="assets/Manjurul-Islam-CV.pdf" download="Manjurul-Islam-CV.pdf"><span class="btn__label">CV</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn btn--nav" href="mailto:manjurulislam.sm@gmail.com"><span class="btn__label">Email</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></span>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Scroll-driven flip card (hero → intro) -->
+  <div class="flip" aria-hidden="true">
+    <div class="flip__inner">
+      <div class="flip__face flip__front"><img src="assets/portrait.webp" srcset="assets/portrait-sm.webp 640w, assets/portrait.webp 1100w" sizes="(max-width:760px) 72vw, 440px" alt="" decoding="async" fetchpriority="high"></div>
+      <div class="flip__face flip__back"><img src="assets/portrait.webp" srcset="assets/portrait-sm.webp 640w, assets/portrait.webp 1100w" sizes="(max-width:760px) 72vw, 440px" alt="" decoding="async"></div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__center">
+      <div class="hero__slot" role="img" aria-label="Portrait of Manjurul Islam"></div>
+      <h1 class="hero__title" aria-label="Design the Butterfly Effect.">
+        <span class="hero__line"><span data-split>Design the</span></span>
+        <span class="hero__line"><span data-split>Butterfly Effect.</span></span>
+      </h1>
+    </div>
+
+    <div class="hero__aside">
+      <p>Hi, I’m Manju. One small design decision can move sign-ups, retention and revenue. I find those decisions for your website, app or SaaS.</p>
+      <a class="btn" href="#contact"><span class="btn__label">Start a project</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+
+    <div class="hero__foot">
+      <span class="hero__desig"><span class="hero__ai"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></svg>AI-Powered</span>Product Designer<span class="hero__desig-x">&nbsp;— Websites, Apps &amp; SaaS</span></span>
+      <span class="hero__scroll" aria-hidden="true"><i></i>Scroll</span>
+      <span class="hero__status"><span class="dot"></span>Open to Work</span>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro" id="about">
+    <div class="intro__grid">
+      <div class="intro__col">
+        <h2 class="intro__hey reveal">Hey!</h2>
+        <p class="intro__lead reveal">I’m Manjurul. I design websites, apps and SaaS products that people understand on the first try, and come back to.</p>
+      </div>
+      <div class="intro__slot"></div>
+      <div class="intro__body reveal">
+        <p>Founders and teams usually come to me when the product looks fine but isn’t performing. Visitors bounce, users stall at sign-up, the paywall gets ignored.</p>
+        <p>I find where people get stuck, fix it, and hand your developers files they can build from straight away. Apps I’ve designed have generated 1.7+ million in revenue.</p>
+        <div class="intro__ctas"><a class="btn" href="#contact"><span class="btn__label">Start a project</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn btn--down" href="assets/Manjurul-Islam-CV.pdf" download="Manjurul-Islam-CV.pdf"><span class="btn__label">Download CV</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+      </div>
+    </div>
+
+    <p class="statement" data-words>Your users don’t want more features. They want to get it on the first try, and a reason to come back tomorrow. That’s the part I design.</p>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="stats" aria-label="Results">
+    <div class="stat reveal"><b data-count="1.7" data-dec="1" data-suffix="M+">0</b><span>downloads across apps I designed</span></div>
+    <div class="stat reveal"><b data-count="6">0</b><span>apps taken from idea to the App Store</span></div>
+    <div class="stat reveal"><b data-count="15" data-prefix="10 – " data-suffix="%">0</b><span>better retention after my redesigns</span></div>
+    <div class="stat reveal"><b data-count="35" data-suffix="K+">0</b><span>people upgraded to premium through paywalls I designed</span></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="sec-head">
+      <h2 class="reveal">Services</h2>
+      <p class="sec-head__note reveal">Not sure which one you need? Tell me the problem. I’ll suggest the approach.</p>
+    </div>
+    <ul class="acc">
+      <li class="acc__item">
+        <button class="acc__btn" aria-expanded="false">
+          <span class="acc__n">01</span><span class="acc__t">Websites &amp; Landing Pages</span>
+          <span class="acc__tags">Startups · Agencies · Clinics · Local brands</span><span class="acc__ico"></span>
+        </button>
+        <div class="acc__panel"><div class="acc__inner">
+          <p>Visitors decide in a few seconds whether to stay. I design pages that say what you do in one line, answer the doubts that stop people from booking, and lead every scroll to one action: call, buy or sign up.</p>
+          <ul class="chips"><li>Message-first layout</li><li>Responsive design</li><li>Conversion review</li><li>Dev-ready Figma</li></ul>
+        </div></div>
+      </li>
+      <li class="acc__item">
+        <button class="acc__btn" aria-expanded="false">
+          <span class="acc__n">02</span><span class="acc__t">SaaS &amp; Dashboards</span>
+          <span class="acc__tags">CRM · HR &amp; Payroll · LMS · Admin panels</span><span class="acc__ico"></span>
+        </button>
+        <div class="acc__panel"><div class="acc__inner">
+          <p>Cluttered screens turn into support tickets. I separate what users need from what they don’t, map every flow and edge case, and design dashboards your team can keep adding to without a rebuild.</p>
+          <ul class="chips"><li>User flows</li><li>Information architecture</li><li>Data-heavy UI</li><li>Clickable prototypes</li></ul>
+        </div></div>
+      </li>
+      <li class="acc__item">
+        <button class="acc__btn" aria-expanded="false">
+          <span class="acc__n">03</span><span class="acc__t">iOS &amp; Mobile Apps</span>
+          <span class="acc__tags">Onboarding · Paywalls · App Store assets</span><span class="acc__ico"></span>
+        </button>
+        <div class="acc__panel"><div class="acc__inner">
+          <p>Six apps shipped, 1.7M+ downloads. Most users quit an app in the first minute. I design the onboarding, paywalls and upgrade moments that get them through it and turn installs into paying subscribers.</p>
+          <ul class="chips"><li>Native iOS patterns</li><li>Paywall &amp; upgrade UX</li><li>App Store screenshots</li><li>Usability testing</li></ul>
+        </div></div>
+      </li>
+      <li class="acc__item">
+        <button class="acc__btn" aria-expanded="false">
+          <span class="acc__n">04</span><span class="acc__t">Design Systems</span>
+          <span class="acc__tags">Components · Tokens · Developer handoff</span><span class="acc__ico"></span>
+        </button>
+        <div class="acc__panel"><div class="acc__inner">
+          <p>One Figma library that keeps every screen consistent. Developers stop guessing, new features ship faster, and a year from now your product still looks like one product.</p>
+          <ul class="chips"><li>Component library</li><li>Design tokens</li><li>Style guide</li><li>Dev Mode / Zeplin handoff</li></ul>
+        </div></div>
+      </li>
+      <li class="acc__item">
+        <button class="acc__btn" aria-expanded="false">
+          <span class="acc__n">05</span><span class="acc__t">UX Audit &amp; Redesign</span>
+          <span class="acc__tags">Live product, disappointing numbers?</span><span class="acc__ico"></span>
+        </button>
+        <div class="acc__panel"><div class="acc__inner">
+          <p>Traffic but no sign-ups? Sign-ups but nobody comes back? I watch real people use your product, show you where and why they give up, and redesign the parts that are costing you the most.</p>
+          <ul class="chips"><li>Heuristic review</li><li>Usability testing</li><li>Competitor teardown</li><li>Prioritised fix list</li></ul>
+        </div></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="sec-head">
+      <h2 class="reveal">Selected<br>Work</h2>
+      <div class="filters reveal" role="tablist" aria-label="Filter projects">
+        <button class="is-on" data-f="all">All <sup>9</sup></button>
+        <button data-f="web">Web <sup>4</sup></button>
+        <button data-f="mobile">Mobile <sup>3</sup></button>
+        <button data-f="saas">SaaS <sup>2</sup></button>
+        <span class="filters__pill" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <a class="card" data-cat="mobile" href="https://www.behance.net/gallery/239701655/B2B-Wholesale-Ordering-App-for-Retailer-Shop-(MVP)" target="_blank" rel="noopener">
+        <div class="card__media"><img src="assets/work/wholesale.webp" alt="B2B wholesale ordering app for retail shops" loading="lazy"></div>
+        <div class="card__meta"><h3>B2B Wholesale Ordering App</h3><span>Mobile · B2B MVP</span></div>
+      </a>
+      <a class="card" data-cat="web" href="https://dribbble.com/shots/27609881-B2B-Website-Redesign-Property-Preservation-UX" target="_blank" rel="noopener">
+        <div class="card__media"><img src="assets/work/b2b.webp" alt="B2B property preservation website redesign" loading="lazy"></div>
+        <div class="card__meta"><h3>Property Preservation — B2B Redesign</h3><span>Web · UX Audit</span></div>
+      </a>
+      <a class="card" data-cat="web" href="https://dribbble.com/shots/27844228-Interior-Design-Landing-Page" target="_blank" rel="noopener">
+        <div class="card__media"><img src="assets/work/interior.webp" alt="Interior design landing page" loading="lazy"></div>
+        <div class="card__meta"><h3>Interior Design Studio</h3><span>Web · Landing page</span></div>
+      </a>
+      <a class="card" data-cat="web" href="https://dribbble.com/shots/27049973-Dental-Clinic-Landing-Page" target="_blank" rel="noopener">
+        <div class="card__media"><img src="assets/work/dental.webp" alt="Dental clinic landing page" loading="lazy"></div>
+        <div class="card__meta"><h3>Dental Clinic</h3><span>Web · Healthcare</span></div>
+      </a>
+      <a class="card" data-cat="mobile" href="https://dribbble.com/shots/21458949-NFT-Mobile-App-Design" target="_blank" rel="noopener">
+        <div class="card__media"><img src="assets/work/nft.webp" alt="NFT marketplace mobile app" loading="lazy"></div>
+        <div class="card__meta"><h3>NFT Marketplace App</h3><span>Mobile · Web3</span></div>
+      </a>
+      <a class="card" data-cat="saas" href="https://www.behance.net/gallery/239085809/Teacher-Message-Center-LMS-Platform" target="_blank" rel="noopener">
+        <div class="card__media"><img src="assets/work/teacher.webp" alt="Teacher message center for an LMS platform" loading="lazy"></div>
+        <div class="card__meta"><h3>Teacher Message Center — LMS</h3><span>SaaS · EdTech</span></div>
+      </a>
+      <a class="card" data-cat="saas" href="https://dribbble.com/shots/26873167-Payroll-and-HR-Management-Dashboard" target="_blank" rel="noopener">
+        <div class="card__media"><img src="assets/work/payroll.webp" alt="Payroll and HR management dashboard" loading="lazy"></div>
+        <div class="card__meta"><h3>Payroll &amp; HR Management</h3><span>SaaS · Dashboard</span></div>
+      </a>
+      <a class="card" data-cat="mobile" href="https://dribbble.com/shots/22466918-Photo-Video-Editing-App-Onboarding" target="_blank" rel="noopener">
+        <div class="card__media"><img src="assets/work/photoedit.webp" alt="Photo and video editing app onboarding" loading="lazy"></div>
+        <div class="card__meta"><h3>Photo &amp; Video Editor — Onboarding</h3><span>Mobile · Onboarding</span></div>
+      </a>
+      <a class="card" data-cat="web" href="https://www.behance.net/gallery/242218113/AI-Powered-Career-Platform-for-Job-Seekers" target="_blank" rel="noopener">
+        <div class="card__media"><img src="assets/work/career.webp" alt="AI-powered career platform for job seekers" loading="lazy"></div>
+        <div class="card__meta"><h3>AI Career Platform</h3><span>Web · AI product</span></div>
+      </a>
+      <div class="card card--soon" aria-hidden="true" hidden>
+        <div class="card__media"><div class="soon"><svg class="soon__star" viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></svg><span class="soon__title">Coming Soon</span><span class="soon__sub">Next case study in progress</span></div></div>
+        <div class="card__meta"><h3>Your project could be here</h3><span>2026</span></div>
+      </div>
+    </div>
+
+    <div class="work__more reveal">
+      <a class="btn" href="https://dribbble.com/Sham33m" target="_blank" rel="noopener"><span class="btn__label">Every shot on Dribbble</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="btn" href="https://www.behance.net/manjurulislam007" target="_blank" rel="noopener"><span class="btn__label">Full case studies on Behance</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>User Research</span><i>✦</i><span>UX Strategy</span><i>✦</i><span>Prototyping</span><i>✦</i><span>Usability Testing</span><i>✦</i><span>Design Systems</span><i>✦</i><span>Interaction Design</span><i>✦</i><span>Figma</span><i>✦</i><span>AI-assisted workflow</span><i>✦</i>
+      <span>User Research</span><i>✦</i><span>UX Strategy</span><i>✦</i><span>Prototyping</span><i>✦</i><span>Usability Testing</span><i>✦</i><span>Design Systems</span><i>✦</i><span>Interaction Design</span><i>✦</i><span>Figma</span><i>✦</i><span>AI-assisted workflow</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section class="exp">
+    <div class="sec-head">
+      <h2 class="reveal">Experience</h2>
+      <div class="exp__ctas reveal"><a class="btn" href="assets/Manjurul-Islam-CV.pdf" target="_blank" rel="noopener"><span class="btn__label">View CV</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn btn--down" href="assets/Manjurul-Islam-CV.pdf" download="Manjurul-Islam-CV.pdf"><span class="btn__label">Download CV</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    </div>
+    <ol class="exp__list">
+      <li class="exp__row reveal">
+        <span class="exp__when">2022 — Now</span>
+        <div><h3>Senior UX/UI Designer — iOS</h3><p>Twinbit Limited</p></div>
+        <p class="exp__what">Designed and shipped 6 iOS apps with 1.7M+ downloads and 20K+ new installs a month, including a flagship app at 800K+ downloads.</p>
+      </li>
+      <li class="exp__row reveal">
+        <span class="exp__when">2022</span>
+        <div><h3>UX/UI Designer</h3><p>Jobdesk Limited</p></div>
+        <p class="exp__what">Redesigned an HR SaaS platform for web and mobile, cutting the time it took users to finish key tasks.</p>
+      </li>
+      <li class="exp__row reveal">
+        <span class="exp__when">2022 — Now</span>
+        <div><h3>Product Designer</h3><p>Freelance · Clients worldwide</p></div>
+        <p class="exp__what">AI tools, e-commerce, telecom and logistics. Research, prototypes and developer handoff for teams of all sizes.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact__left">
+      <h2 class="contact__title reveal">Let’s talk.</h2>
+      <p class="reveal">Tell me what you’re building and where it’s stuck. I reply within 24 hours with honest next steps, even if I’m not the right fit.</p>
+      <ul class="contact__points reveal">
+        <li><b>01</b>A short call to understand your goals. Free, no pitch.</li>
+        <li><b>02</b>A clear scope, timeline and fixed price.</li>
+        <li><b>03</b>Weekly progress you can click through.</li>
+      </ul>
+      <button class="copy reveal" data-copy="manjurulislam.sm@gmail.com">
+        <span class="copy__txt">manjurulislam.sm@gmail.com</span><span class="copy__hint">Copy</span>
+      </button>
+    </div>
+
+    <form class="form reveal" novalidate>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form__row">
+        <label>Your name<input name="name" type="text" placeholder="Jane Cooper" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" placeholder="jane@company.com" autocomplete="email" required></label>
+      </div>
+      <fieldset>
+        <legend>What do you need?</legend>
+        <div class="pick">
+          <label><input type="checkbox" name="need" value="Website"><span>Website</span></label>
+          <label><input type="checkbox" name="need" value="Mobile app"><span>Mobile app</span></label>
+          <label><input type="checkbox" name="need" value="SaaS / Dashboard"><span>SaaS / Dashboard</span></label>
+          <label><input type="checkbox" name="need" value="Design system"><span>Design system</span></label>
+          <label><input type="checkbox" name="need" value="UX audit"><span>UX audit</span></label>
+          <label><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+      </fieldset>
+      <label>About your project<textarea name="msg" rows="4" placeholder="What are you building, who is it for, and when do you want it live?" required></textarea></label>
+      <button type="submit" class="btn btn--submit"><span class="btn__label">Send my project</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <p class="form__note">Reply within 24 hours. Your details stay with me.</p>
+      <p class="form__status" role="status" aria-live="polite"></p>
+      <div class="form__done" hidden>
+        <div class="form__check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>Got it. Thank you!</h3>
+        <p>I’ll read it properly and get back to you within 24 hours.</p>
+        <button type="button" class="form__again">Send another message</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="foot__inner">
+    <div class="foot__top">
+      <div>
+        <p class="foot__eyebrow"><span class="dot"></span>Open to Work</p>
+        <h2 class="foot__cta">Got a product<br>people should love?</h2>
+      </div>
+      <a class="foot__magnet" href="mailto:manjurulislam.sm@gmail.com" aria-label="Email Manjurul">
+        <svg class="foot__ring" viewBox="13 13 174 174" aria-hidden="true">
+          <defs><path id="ring" d="M100,100 m-77.4,0 a77.4,77.4 0 1,1 154.8,0 a77.4,77.4 0 1,1 -154.8,0"/></defs>
+          <text><textPath href="#ring" textLength="486" lengthAdjust="spacing">SAY HELLO&#160;&#160;✦&#160;&#160;REPLY IN 24H&#160;&#160;✦&#160;&#160;SAY HELLO&#160;&#160;✦&#160;&#160;REPLY IN 24H&#160;&#160;✦&#160;&#160;</textPath></text>
+        </svg>
+        <span class="foot__dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+
+    <div class="foot__grid">
+      <nav class="foot__col" aria-label="Footer">
+        <h3>Menu</h3>
+        <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="foot__col">
+        <h3>Elsewhere</h3>
+        <a href="https://dribbble.com/Sham33m" target="_blank" rel="noopener">Dribbble</a><a href="https://www.behance.net/manjurulislam007" target="_blank" rel="noopener">Behance</a><a href="https://linkedin.com/in/manjurulislam" target="_blank" rel="noopener">LinkedIn</a><a href="assets/Manjurul-Islam-CV.pdf" download="Manjurul-Islam-CV.pdf">Download CV</a>
+      </div>
+      <div class="foot__col">
+        <h3>Local time</h3>
+        <p class="foot__clock"><time class="clock">--:--</time></p>
+        <p class="foot__muted">Dhaka, Bangladesh (GMT+6).<br>Working with clients in every time zone.</p>
+      </div>
+      <div class="foot__col foot__col--end">
+        <button class="totop" type="button" aria-label="Back to top">
+          <span>↑</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="foot__bar">
+      <span>© 2026 Manjurul Islam</span>
+      <span>Designed &amp; built by me, pixel by pixel.</span>
+    </div>
+
+    <p class="foot__name" aria-label="Manjurul Islam" data-name>MANJURUL ISLAM</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
