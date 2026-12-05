@@ -527,18 +527,17 @@
         c.style.setProperty('--d', ((col + row * .6) * 0.012).toFixed(3) + 's');   // diagonal wave on reveal
         grid.appendChild(c); cells.push(c);
       });
-      // month labels at the first column each month begins
-      const cell = parseFloat(getComputedStyle(card).getPropertyValue('--cell')) || 12;
-      const gap = parseFloat(getComputedStyle(card).getPropertyValue('--gap')) || 3;
+      // month labels at the first column each month begins (positioned from real cell offsets)
       let lastM = -1, lastCol = -9;
       days.forEach((d, i) => {
         const dt = new Date(d.date + 'T00:00:00Z'), m = dt.getUTCMonth(), col = Math.floor((pad + i) / 7);
         if (m !== lastM && dt.getUTCDate() <= 7 && col - lastCol >= 3) {
           const s = document.createElement('span'); s.textContent = fmtM.format(dt);
-          s.style.left = col * (cell + gap) + 'px'; monthsEl.appendChild(s); lastCol = col;
+          s.dataset.col = col; monthsEl.appendChild(s); lastCol = col;
         }
         lastM = m;
       });
+      fit();
       // stats
       const total = days.reduce((t, d) => t + d.count, 0);
       const active = days.filter(d => d.count > 0).length;
@@ -554,6 +553,18 @@
     };
 
     let state = null;
+    // size cells so a full year fits the card; below the minimum it scrolls sideways
+    const fit = () => {
+      const cols = Math.ceil(grid.children.length / 7) || 53;
+      const avail = scroller.clientWidth - 34 - 24;   // day labels + room for the last month label
+      const big = innerWidth >= 1200, min = innerWidth < 761 ? 12 : 9;
+      let g = 3, cell = Math.floor((avail - g * (cols - 1)) / cols);
+      if (cell < 10 && innerWidth >= 761) { g = 2; cell = Math.floor((avail - g * (cols - 1)) / cols); }
+      cell = Math.max(min, Math.min(big ? 14 : 16, cell));
+      card.style.setProperty('--cell', cell + 'px'); card.style.setProperty('--gap', g + 'px');
+      $$('span', monthsEl).forEach(s => { s.style.left = (+s.dataset.col) * (cell + g) + 'px'; });
+    };
+    addEventListener('resize', () => { if (grid.children.length) fit(); });
     if (matchMedia('(hover: none)').matches) rdN.textContent = 'Tap a day';
     const describe = c => {
       const n = +c.dataset.n, d = fmtD.format(new Date(c.dataset.date + 'T00:00:00Z'));
