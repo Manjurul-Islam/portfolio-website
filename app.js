@@ -37,7 +37,7 @@
     scrollTo(0, 0);
     // "Hello" in nine languages, cycling rapidly on a loop for as long as the page is loading
     const words = $$('.hello__w', loader);
-    const STEP = 240, FADE = 200, MIN = 2000;                    // ms per word, crossfade, minimum on screen
+    const STEP = 170, FADE = 150, MIN = 1200;                    // ms per word, crossfade, minimum on screen
     const ease = 'cubic-bezier(.22,1,.36,1)';
     const show = el => el.animate([{ opacity: 0, filter: 'blur(10px)', transform: 'translateY(.1em) scale(.97)' },
                                    { opacity: 1, filter: 'blur(0px)', transform: 'none' }],
@@ -58,8 +58,8 @@
       const el = now - t0;
       const ready = finished && el >= MIN;
       if (ready && !doneAt) doneAt = now;
-      const target = ready ? 1 : Math.min(.9, .9 * (1 - Math.exp(-el / 900)));
-      p = ready ? Math.min(1, p + (1 - p) * .18 + .004) : lerp(p, target, .08);
+      const target = ready ? 1 : Math.min(.9, .9 * (1 - Math.exp(-el / 550)));
+      p = ready ? Math.min(1, p + (1 - p) * .26 + .006) : lerp(p, target, .08);
       loader.style.setProperty('--p', p.toFixed(4));
       if (!(ready && p >= .999)) return requestAnimationFrame(step);
       clearInterval(loop);
@@ -68,9 +68,9 @@
       setTimeout(() => {
         loader.classList.add('is-out');
         document.documentElement.classList.remove('is-loading');
-        setTimeout(start, 380);
+        setTimeout(start, 300);
         setTimeout(() => loader.classList.add('is-gone'), 1150);
-      }, 220);
+      }, 120);
     };
     requestAnimationFrame(step);
   };
@@ -548,7 +548,7 @@
       setStat('bestday', 'best day · ' + fmtD.format(new Date(best.date + 'T00:00:00Z')).replace(/^\w+, /, ''));
       grid.setAttribute('aria-label', `${total} GitHub contributions in the last year across ${active} active days`);
       // start scrolled to the most recent weeks on small screens
-      requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; });
+      requestAnimationFrame(() => { scroller.scrollLeft = innerWidth >= 1280 ? 0 : scroller.scrollWidth; });
       return { cells, cols };
     };
 
@@ -556,15 +556,19 @@
     // size cells so a full year fits the card; below the minimum it scrolls sideways
     const fit = () => {
       const cols = Math.ceil(grid.children.length / 7) || 53;
-      const avail = scroller.clientWidth - 34 - 24;   // day labels + room for the last month label
-      const big = innerWidth >= 1200, min = innerWidth < 761 ? 12 : 9;
-      let g = 3, cell = Math.floor((avail - g * (cols - 1)) / cols);
-      if (cell < 10 && innerWidth >= 761) { g = 2; cell = Math.floor((avail - g * (cols - 1)) / cols); }
-      cell = Math.max(min, Math.min(big ? 14 : 16, cell));
-      card.style.setProperty('--cell', cell + 'px'); card.style.setProperty('--gap', g + 'px');
+      const big = innerWidth >= 1280;                       // half-width card: no day labels, cells fill the width
+      const avail = scroller.clientWidth - (big ? 8 : 34 + 24);
+      const g = big ? 2 : 3;
+      let cell = (avail - g * (cols - 1)) / cols;
+      cell = big ? Math.max(7, Math.min(14, cell)) : Math.max(innerWidth < 761 ? 12 : 9, Math.min(16, Math.floor(cell)));
+      card.style.setProperty('--cell', cell.toFixed(2) + 'px'); card.style.setProperty('--gap', g + 'px');
       $$('span', monthsEl).forEach(s => { s.style.left = (+s.dataset.col) * (cell + g) + 'px'; });
+      // the last month label must not hang past the grid edge
+      const last = monthsEl.lastElementChild;
+      if (last) last.style.visibility = (+last.dataset.col) * (cell + g) + last.offsetWidth > cols * (cell + g) - g ? 'hidden' : '';
+      if (big) scroller.scrollLeft = 0;
     };
-    addEventListener('resize', () => { if (grid.children.length) fit(); });
+    new ResizeObserver(() => { if (grid.children.length) fit(); }).observe(scroller);
     if (matchMedia('(hover: none)').matches) rdN.textContent = 'Tap a day';
     const describe = c => {
       const n = +c.dataset.n, d = fmtD.format(new Date(c.dataset.date + 'T00:00:00Z'));

@@ -454,15 +454,19 @@ main{z-index:1;background:var(--bg);padding-bottom:clamp(90px,11vw,160px)}
 .gh__tip b{font-weight:600}
 .gh__tip.on{opacity:1;transform:translate(-50%,calc(-100% - 12px))}
 .gh__tip::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:inherit;transform:rotate(45deg)}
-@media (min-width:1200px){
-  .gh__wrap{display:grid;grid-template-columns:clamp(260px,21vw,340px) 1fr;gap:clamp(24px,2.2vw,36px);align-items:stretch}
-  .gh__card{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0}
-  .gh__scroll{flex:1;display:flex;align-items:center}
-  .gh__stats{grid-column:1;grid-row:1;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);margin:0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-  .gh__stats>div,.gh__stats>div+div{border:0;padding:clamp(14px,1.2vw,20px) clamp(20px,1.7vw,26px);display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .gh__stats>div+div{border-top:1px solid var(--line)}
-  .gh__stats b{order:2;font-size:clamp(24px,2vw,32px);white-space:nowrap}
-  .gh__stats span{order:1;line-height:1.4}
+@media (min-width:1280px){
+  .gh__wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,1.8vw,28px);align-items:stretch}
+  .gh__stats{grid-column:1;grid-row:1;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;margin:0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .gh__stats>div,.gh__stats>div+div{border:0;padding:clamp(20px,1.8vw,28px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+  .gh__stats>div:nth-child(even){border-left:1px solid var(--line)}
+  .gh__stats>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .gh__stats b{font-size:clamp(32px,2.8vw,46px);white-space:nowrap}
+  .gh__stats span{line-height:1.4}
+  .gh__card{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;padding:clamp(18px,1.6vw,24px)}
+  .gh__scroll{flex:1;display:flex;align-items:center;overflow-x:hidden}
+  .gh__days{display:none}
+  .gh__months{margin-left:0}
+  .gh__body{gap:0}
 }
 @media (max-width:1024px){.gh__stats{grid-template-columns:repeat(2,1fr)}.gh__stats>div:nth-child(3){padding-left:0;border-left:0}}
 @media (max-width:760px){.gh__card{--cell:12px;--gap:3px;border-radius:16px}.gh__foot{flex-direction:column;align-items:flex-start}}
