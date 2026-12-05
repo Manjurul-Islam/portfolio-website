@@ -455,10 +455,10 @@ main{z-index:1;background:var(--bg);padding-bottom:clamp(90px,11vw,160px)}
 .gh__tip.on{opacity:1;transform:translate(-50%,calc(-100% - 12px))}
 .gh__tip::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:inherit;transform:rotate(45deg)}
 @media (min-width:1200px){
-  .gh__wrap{display:grid;grid-template-columns:1fr clamp(260px,21vw,340px);gap:clamp(24px,2.2vw,36px);align-items:stretch}
-  .gh__card{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-width:0}
+  .gh__wrap{display:grid;grid-template-columns:clamp(260px,21vw,340px) 1fr;gap:clamp(24px,2.2vw,36px);align-items:stretch}
+  .gh__card{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0}
   .gh__scroll{flex:1;display:flex;align-items:center}
-  .gh__stats{grid-column:2;grid-row:1;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);margin:0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .gh__stats{grid-column:1;grid-row:1;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);margin:0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
   .gh__stats>div,.gh__stats>div+div{border:0;padding:clamp(14px,1.2vw,20px) clamp(20px,1.7vw,26px);display:flex;align-items:center;justify-content:space-between;gap:16px}
   .gh__stats>div+div{border-top:1px solid var(--line)}
   .gh__stats b{order:2;font-size:clamp(24px,2vw,32px);white-space:nowrap}
