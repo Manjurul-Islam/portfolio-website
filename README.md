@@ -20,5 +20,5 @@ Then open http://127.0.0.1:8866
 
 ## Deploy
 ```bash
-npx vercel deploy --prod
+python3 scripts/stamp.py && npx vercel deploy --prod
 ```
