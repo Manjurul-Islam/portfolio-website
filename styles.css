@@ -193,11 +193,12 @@ main{position:relative}
 .statement .w.on{color:var(--ink)}
 
 /* ---------- stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(100px,12vw,180px);border-top:1px solid var(--line)}
-.stat{padding:28px 24px 8px 0;display:grid;gap:12px;align-content:start}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(100px,12vw,180px)}
+.stat{border-top:1px solid var(--line);padding:28px 24px 28px 0;display:grid;gap:12px;align-content:start}
 .stat+.stat{padding-left:24px;border-left:1px solid var(--line)}
+.stat:nth-child(3n+1){padding-left:0;border-left:0}
 .stat b{white-space:nowrap;font-size:clamp(36px,4.6vw,72px);font-weight:600;letter-spacing:-.012em;line-height:1;font-variant-numeric:proportional-nums lining-nums;font-variation-settings:"wdth" 104;display:inline-block;justify-self:start;white-space:nowrap}
-.stat span{font-size:14px;color:var(--ink-2);max-width:22ch}
+.stat span{font-size:14px;color:var(--ink-2);max-width:28ch}
 
 /* ---------- section head ---------- */
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(32px,4vw,56px)}
@@ -427,8 +428,8 @@ main{z-index:1;background:var(--bg);padding-bottom:clamp(90px,11vw,160px)}
   .intro__slot{grid-column:2;grid-row:1 / span 2}
   .intro__body{grid-column:1;grid-row:2;align-self:end}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(3){padding-left:0;border-left:0}
-  .stat:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}
+  .stat:nth-child(n){padding-left:24px;border-left:1px solid var(--line)}
+  .stat:nth-child(odd){padding-left:0;border-left:0}
   .exp__row{grid-template-columns:120px 1fr}
   .exp__what{grid-column:2}
   .hero{min-height:100svh;padding-top:96px}
@@ -473,8 +474,7 @@ main{z-index:1;background:var(--bg);padding-bottom:clamp(90px,11vw,160px)}
 }
 @media (max-width:480px){
   .stats{grid-template-columns:1fr}
-  .stat,.stat+.stat{padding:22px 0 0;border-left:0;margin-top:0 !important}
-  .stat+.stat{border-top:1px solid var(--line);margin-top:22px !important}
+  .stat:nth-child(n){padding:22px 0;border-left:0;margin-top:0}
   .stat{padding-bottom:4px}
     .copy{font-size:16px;flex-wrap:wrap}
   .nav__panel>a{font-size:24px}
