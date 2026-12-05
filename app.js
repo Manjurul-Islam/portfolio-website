@@ -501,4 +501,134 @@
     requestAnimationFrame(footLoop);
   };
   requestAnimationFrame(footLoop);
+
+  /* ---------- GitHub contribution calendar ---------- */
+  (() => {
+    const card = $('.gh__card'); if (!card) return;
+    const grid = $('.gh__grid', card), monthsEl = $('.gh__months', card), tip = $('.gh__tip', card);
+    const rdN = $('.gh__readout-n', card), rdD = $('.gh__readout-d', card), scroller = $('.gh__scroll', card);
+    const fmtD = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    const fmtM = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
+    const plural = n => `${n} contribution${n === 1 ? '' : 's'}`;
+    const setStat = (k, v) => { const el = $(`[data-gh="${k}"]`); if (el) el.textContent = v; };
+
+    const render = days => {
+      days = days.slice().sort((a, b) => a.date < b.date ? -1 : 1);
+      grid.innerHTML = ''; monthsEl.innerHTML = '';
+      const first = new Date(days[0].date + 'T00:00:00Z');
+      const pad = first.getUTCDay();                       // calendar weeks start on Sunday
+      for (let i = 0; i < pad; i++) { const c = document.createElement('i'); c.className = 'gh__c is-pad'; grid.appendChild(c); }
+      const cells = [];
+      const cols = Math.ceil((pad + days.length) / 7);
+      days.forEach((d, i) => {
+        const c = document.createElement('i');
+        const idx = pad + i, col = Math.floor(idx / 7), row = idx % 7;
+        c.className = 'gh__c'; c.dataset.lv = d.level; c.dataset.n = d.count; c.dataset.date = d.date; c.dataset.col = col;
+        c.style.setProperty('--d', ((col + row * .6) * 0.012).toFixed(3) + 's');   // diagonal wave on reveal
+        grid.appendChild(c); cells.push(c);
+      });
+      // month labels at the first column each month begins
+      const cell = parseFloat(getComputedStyle(card).getPropertyValue('--cell')) || 12;
+      const gap = parseFloat(getComputedStyle(card).getPropertyValue('--gap')) || 3;
+      let lastM = -1, lastCol = -9;
+      days.forEach((d, i) => {
+        const dt = new Date(d.date + 'T00:00:00Z'), m = dt.getUTCMonth(), col = Math.floor((pad + i) / 7);
+        if (m !== lastM && dt.getUTCDate() <= 7 && col - lastCol >= 3) {
+          const s = document.createElement('span'); s.textContent = fmtM.format(dt);
+          s.style.left = col * (cell + gap) + 'px'; monthsEl.appendChild(s); lastCol = col;
+        }
+        lastM = m;
+      });
+      // stats
+      const total = days.reduce((t, d) => t + d.count, 0);
+      const active = days.filter(d => d.count > 0).length;
+      let best = days[0], run = 0, streak = 0;
+      days.forEach(d => { if (d.count > best.count) best = d; run = d.count > 0 ? run + 1 : 0; streak = Math.max(streak, run); });
+      setStat('total', total.toLocaleString()); setStat('active', active);
+      setStat('streak', streak + (streak === 1 ? ' day' : ' days')); setStat('best', best.count);
+      setStat('bestday', 'best day · ' + fmtD.format(new Date(best.date + 'T00:00:00Z')).replace(/^\w+, /, ''));
+      grid.setAttribute('aria-label', `${total} GitHub contributions in the last year across ${active} active days`);
+      // start scrolled to the most recent weeks on small screens
+      requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; });
+      return { cells, cols };
+    };
+
+    let state = null;
+    if (matchMedia('(hover: none)').matches) rdN.textContent = 'Tap a day';
+    const describe = c => {
+      const n = +c.dataset.n, d = fmtD.format(new Date(c.dataset.date + 'T00:00:00Z'));
+      return { n: n ? plural(n) : 'No contributions', d };
+    };
+    const showTip = c => {
+      const { n, d } = describe(c);
+      tip.innerHTML = `<b>${n}</b> on ${d}`;
+      const cr = c.getBoundingClientRect(), pr = card.getBoundingClientRect();
+      let x = cr.left + cr.width / 2 - pr.left;
+      x = Math.max(90, Math.min(pr.width - 90, x));
+      tip.style.left = x + 'px'; tip.style.top = (cr.top - pr.top) + 'px';
+      tip.classList.add('on');
+      rdN.textContent = n; rdD.textContent = d;
+      // highlight the whole week column
+      const col = c.dataset.col;
+      grid.classList.add('is-week');
+      state.cells.forEach(x => x.classList.toggle('is-week', x.dataset.col === col));
+    };
+    const hideTip = () => { tip.classList.remove('on'); grid.classList.remove('is-week'); };
+    grid.addEventListener('pointerover', e => { const c = e.target.closest('.gh__c:not(.is-pad)'); if (c) showTip(c); });
+    grid.addEventListener('pointerleave', hideTip);
+    grid.addEventListener('click', e => {               // tap support on touch screens
+      const c = e.target.closest('.gh__c:not(.is-pad)'); if (!c) return;
+      state.cells.forEach(x => x.classList.toggle('is-hot', x === c)); showTip(c);
+    });
+
+    // legend: hover / click a level to isolate those days
+    const legend = $$('.gh__legend button', card); let locked = null;
+    const filter = lv => {
+      grid.classList.toggle('is-filter', lv !== null);
+      state && state.cells.forEach(c => c.classList.toggle('is-match', c.dataset.lv === lv));
+      legend.forEach(b => b.classList.toggle('is-on', b.dataset.lv === lv));
+      if (lv !== null && state) {
+        const hits = state.cells.filter(c => c.dataset.lv === lv);
+        rdN.textContent = `${hits.length} day${hits.length === 1 ? '' : 's'}`;
+        rdD.textContent = ['with no contributions', 'of light activity', 'of steady activity', 'of heavy activity', 'of peak activity'][+lv];
+      }
+    };
+    legend.forEach(b => {
+      b.addEventListener('mouseenter', () => { if (locked === null) filter(b.dataset.lv); });
+      b.addEventListener('mouseleave', () => { if (locked === null) filter(null); });
+      b.addEventListener('click', () => { locked = locked === b.dataset.lv ? null : b.dataset.lv; filter(locked); });
+    });
+
+    let counted = false;
+    const countUp = () => {
+      if (counted || !state) return; counted = true;
+      $$('[data-gh]').forEach(el => {
+        if (el.dataset.gh === 'bestday') return;
+        const m = el.textContent.match(/^([\d,]+)(.*)$/); if (!m || reduce) return;
+        const to = +m[1].replace(/,/g, ''), suf = m[2], t0 = performance.now();
+        const stepC = now => { const k = Math.min(1, (now - t0) / 1200), e = 1 - Math.pow(1 - k, 4);
+          el.textContent = Math.round(to * e).toLocaleString() + suf; if (k < 1) requestAnimationFrame(stepC); };
+        requestAnimationFrame(stepC);
+      });
+    };
+    new IntersectionObserver(([en], obs) => {
+      if (!en.isIntersecting) return; obs.disconnect();
+      card.classList.add('in'); countUp();
+      setTimeout(() => card.classList.add('live'), 1400);
+    }, { threshold: .2 }).observe(card);
+
+    // snapshot first (instant, works offline), then refresh with live data from GitHub
+    fetch('assets/github.json').then(r => r.json()).then(d => { state = render(d.days); if (card.classList.contains('in')) countUp(); })
+      .catch(() => {})
+      .finally(() => {
+        fetch('https://github-contributions-api.jogruber.de/v4/Manjurul-Islam?y=last')
+          .then(r => r.ok ? r.json() : Promise.reject())
+          .then(d => {
+            if (!d.contributions || !d.contributions.length) return;
+            const keep = counted;
+            state = render(d.contributions.map(c => ({ date: c.date, count: c.count, level: c.level })));
+            if (!keep && card.classList.contains('in')) countUp();
+          }).catch(() => {});
+      });
+  })();
 })();
