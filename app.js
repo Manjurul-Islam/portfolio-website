@@ -341,7 +341,7 @@
   let fTimer;
   fbtns.forEach(b => b.addEventListener('click', () => {
     if (b.classList.contains('is-on')) return;
-    fbtns.forEach(x => x.classList.toggle('is-on', x === b)); movePill(b);
+    fbtns.forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); }); movePill(b);
     const f = b.dataset.f;
     [...cards, soon].forEach(c => c.classList.add('is-hiding'));
     clearTimeout(fTimer);

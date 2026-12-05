@@ -1,4 +1,4 @@
-@font-face{font-family:"Coolvetica";src:url("assets/fonts/coolvetica.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Coolvetica";src:url("assets/fonts/coolvetica.woff2") format("woff2"),url("assets/fonts/coolvetica.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
 :root{
   --bg:#faf7f3;
   --ink:#111111;
@@ -188,7 +188,8 @@ main{position:relative}
 .intro__lead{font-size:clamp(18px,1.5vw,21px);font-weight:500;letter-spacing:-.012em;line-height:1.38;max-width:24ch}
 .intro__body{font-size:15px;color:var(--ink-2);display:grid;gap:14px;align-self:end;max-width:40ch}
 .statement{margin:clamp(100px,12vw,190px) auto 0;max-width:900px;text-align:center;font-size:clamp(26px,3.2vw,46px);font-weight:500;letter-spacing:-.022em;line-height:1.2}
-.statement .w{color:var(--ink-3);transition:color .35s}
+.statement .w{color:rgba(17,17,17,.4);transition:color .35s}
+[data-theme="dark"] .statement .w{color:rgba(243,239,233,.36)}
 .statement .w.on{color:var(--ink)}
 
 /* ---------- stats ---------- */
@@ -504,3 +505,5 @@ html.is-loading{overflow:hidden}
 .loader__bar i{display:block;height:100%;width:100%;border-radius:inherit;background:#f3efe9;transform:scaleX(var(--p,0));transform-origin:left}
 .loader.is-done .loader__bar{opacity:0;transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){.loader{display:none}html.is-loading{overflow:auto}}
+
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
