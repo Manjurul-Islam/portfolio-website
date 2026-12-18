@@ -139,8 +139,6 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{
 .hero__foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink-2)}
 .hero__foot>:last-child{justify-self:end}
 .hero__desig{display:inline-flex;align-items:center;gap:0;line-height:1;white-space:nowrap}
-.hero__ai{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;margin-right:10px;border:1px solid var(--line);border-radius:100px;font-size:11px;font-weight:600;line-height:1;letter-spacing:.02em;color:var(--ink);background:var(--chip)}
-.hero__ai svg{width:10px;height:10px;fill:currentColor}
 .hero__status{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
 .hero__scroll{display:inline-flex;flex-direction:column;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.16em;font-size:10px}
 .hero__scroll i{position:relative;width:1px;height:30px;background:var(--line);overflow:hidden}
