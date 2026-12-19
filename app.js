@@ -632,18 +632,18 @@
       setTimeout(() => card.classList.add('live'), 1400);
     }, { threshold: .2 }).observe(card);
 
-    // snapshot first (instant, works offline), then refresh with live data from GitHub
-    fetch('assets/github.json').then(r => r.json()).then(d => { state = render(d.days); if (card.classList.contains('in')) countUp(); })
-      .catch(() => {})
-      .finally(() => {
-        fetch('https://github-contributions-api.jogruber.de/v4/Manjurul-Islam?y=last')
-          .then(r => r.ok ? r.json() : Promise.reject())
-          .then(d => {
-            if (!d.contributions || !d.contributions.length) return;
-            const keep = counted;
-            state = render(d.contributions.map(c => ({ date: c.date, count: c.count, level: c.level })));
-            if (!keep && card.classList.contains('in')) countUp();
-          }).catch(() => {});
-      });
+    // Live data first: our own endpoint (GitHub, cached ≤5 min) → public mirror (≈1 h cache) → bundled snapshot.
+    const norm = d => (d.days || d.contributions || []).map(c => ({ date: c.date, count: c.count, level: c.level }));
+    const get = url => fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => { const days = norm(d); if (days.length < 300) throw 0; return days; });
+    const sources = ['/api/github', 'https://github-contributions-api.jogruber.de/v4/Manjurul-Islam?y=last', 'assets/github.json'];
+    const load = (i = 0) => i >= sources.length ? Promise.resolve() :
+      get(sources[i]).then(days => { state = render(days); card.dataset.src = i; if (card.classList.contains('in')) countUp(); })
+                     .catch(() => load(i + 1));
+    load();
+    // keep it fresh while the tab stays open
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') get(sources[0]).then(days => { state = render(days); }).catch(() => {});
+    });
   })();
 })();
