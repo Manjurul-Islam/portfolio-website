@@ -365,14 +365,14 @@
     setTimeout(() => { hint.textContent = 'Copy'; copy.classList.remove('done'); }, 1800);
   });
 
-  /* ---------- contact form → FormSubmit (delivers to Gmail) ---------- */
+  /* ---------- contact form → Web3Forms (delivers to Gmail) ---------- */
   const form = $('.form'), status = $('.form__status'), sendBtn = $('.btn--submit', form), sendLabel = $('.btn__label', form);
   const done = $('.form__done', form);
-  /* Delivery: Web3Forms (primary, needs free access key) → FormSubmit (fallback) → pre-filled email (last resort) */
-  const WEB3FORMS_KEY = ''; // paste your Web3Forms access key here
+  /* Delivery: Web3Forms → pre-filled email (fallback if it fails) */
+  const WEB3FORMS_KEY = '656d3793-9d70-4b2b-924f-3c71ae4312e0'; // public Web3Forms key — only delivers to Manjurul's inbox
   const TO = 'manjurulislam.sm@gmail.com';
   const post = async (url, body) => {
-    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 15000);
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
     try {
       const res = await fetch(url, { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
       const json = await res.json().catch(() => ({}));
@@ -380,15 +380,9 @@
       return json;
     } finally { clearTimeout(t); }
   };
-  const deliver = async m => {
-    const subject = `New portfolio enquiry — ${m.name}`;
-    if (WEB3FORMS_KEY) {
-      try {
-        return await post('https://api.web3forms.com/submit', { access_key: WEB3FORMS_KEY, subject, from_name: 'Portfolio — ' + m.name, replyto: m.email, name: m.name, email: m.email, services: m.services, message: m.message, botcheck: '' });
-      } catch (e) { console.warn('Web3Forms failed:', e.message); }
-    }
-    return post('https://formsubmit.co/ajax/' + TO, { name: m.name, email: m.email, services: m.services, message: m.message, _subject: subject, _replyto: m.email, _template: 'table', _captcha: 'false' });
-  };
+  const deliver = m => post('https://api.web3forms.com/submit', {
+    access_key: WEB3FORMS_KEY, subject: `New portfolio enquiry — ${m.name}`, from_name: 'Portfolio — ' + m.name,
+    replyto: m.email, name: m.name, email: m.email, services: m.services, message: m.message, botcheck: '' });
   const setStatus = (msg, err) => { status.innerHTML = msg; status.classList.toggle('err', !!err); };
   form.addEventListener('submit', async e => {
     e.preventDefault();
