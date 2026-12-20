@@ -325,14 +325,7 @@
 
   /* ---------- work filters ---------- */
   const fbtns = $$('.filters button'), pill = $('.filters__pill'), cards = $$('.card:not(.card--soon)');
-  // odd number of visible projects → fill the last slot with a "Coming Soon" placeholder (2-column grid only)
-  const soon = $('.card--soon');
-  const layoutWide = () => {
-    const vis = cards.filter(c => !c.classList.contains('is-hidden'));
-    soon.hidden = vis.length % 2 === 0;
-    soon.classList.add('in');
-  };
-  layoutWide();
+  const layoutWide = () => {};
   const movePill = b => { pill.style.width = b.offsetWidth + 'px'; pill.style.transform = `translateX(${b.offsetLeft}px)`; };
   const on = () => $('.filters button.is-on');
   requestAnimationFrame(() => movePill(on()));
@@ -343,7 +336,7 @@
     if (b.classList.contains('is-on')) return;
     fbtns.forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); }); movePill(b);
     const f = b.dataset.f;
-    [...cards, soon].forEach(c => c.classList.add('is-hiding'));
+    cards.forEach(c => c.classList.add('is-hiding'));
     clearTimeout(fTimer);
     fTimer = setTimeout(() => {
       cards.forEach(c => {
@@ -352,7 +345,7 @@
         c.classList.add('in');
       });
       layoutWide();
-      requestAnimationFrame(() => requestAnimationFrame(() => [...cards, soon].forEach(c => c.classList.remove('is-hiding'))));
+      requestAnimationFrame(() => requestAnimationFrame(() => cards.forEach(c => c.classList.remove('is-hiding'))));
     }, 420);
   }));
 
