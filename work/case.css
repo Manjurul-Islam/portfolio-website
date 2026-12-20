@@ -42,7 +42,7 @@
 .cs-toc{position:sticky;top:100px;align-self:start;font-size:14px}
 .cs-toc p{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);margin-bottom:14px}
 .cs-toc nav{position:relative;display:grid}
-.cs-toc nav::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:var(--dg-border)}
+.cs-toc nav::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:2px;border-radius:2px;background:var(--dg-border)}
 .cs-toc a{position:relative;padding:7px 0 7px 18px;color:var(--ink-2);line-height:1.4;transition:color .3s}
 .cs-toc__bar{position:absolute;left:0;top:0;width:2px;height:0;border-radius:2px;background:var(--ink);opacity:0;transition:transform .45s var(--ease),height .45s var(--ease),opacity .3s;will-change:transform}
 .cs-toc a:hover{color:var(--ink)}
