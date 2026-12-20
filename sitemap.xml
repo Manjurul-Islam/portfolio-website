@@ -7,4 +7,11 @@
     <priority>1.0</priority>
     <image:image><image:loc>https://manjurul-portfolio.vercel.app/assets/portrait.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://manjurul-portfolio.vercel.app/work/gooo-runner</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://manjurul-portfolio.vercel.app/assets/case/gooo/og.jpg</image:loc></image:image>
+  </url>
 </urlset>

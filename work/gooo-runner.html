@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gooo Runner case study — From WhatsApp chaos to a 60-second bib · Manjurul Islam</title>
+<meta name="description" content="How I turned a Dhaka running club's WhatsApp group and Google Forms into a web product: run calendar, one-tap bib claims, pace groups and a race-day shop. UX research, IA, testing and results.">
+<meta name="author" content="Manjurul Islam">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://manjurul-portfolio.vercel.app/work/gooo-runner">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Manjurul Islam — Product Designer">
+<meta property="og:title" content="Gooo Runner — From WhatsApp chaos to a 60-second bib">
+<meta property="og:description" content="Case study: research, information architecture, usability testing and results for a running club web product.">
+<meta property="og:url" content="https://manjurul-portfolio.vercel.app/work/gooo-runner">
+<meta property="og:image" content="https://manjurul-portfolio.vercel.app/assets/case/gooo/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gooo Runner — From WhatsApp chaos to a 60-second bib">
+<meta name="twitter:image" content="https://manjurul-portfolio.vercel.app/assets/case/gooo/og.jpg?v=2">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#faf7f3">
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem('theme');
+      var t = s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+      document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0f0f0e' : '#faf7f3';
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Gooo Runner — case study","url":"https://manjurul-portfolio.vercel.app/work/gooo-runner","author":{"@type":"Person","name":"Manjurul Islam","url":"https://manjurul-portfolio.vercel.app/"},"image":"https://manjurul-portfolio.vercel.app/assets/case/gooo/og.jpg?v=2","about":"UX case study for a running club web product","inLanguage":"en"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap">
+<link rel="preload" href="/assets/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/case/gooo/hero.webp?v=2">
+<link rel="stylesheet" href="/styles.css?v=cf4b39e9">
+<link rel="stylesheet" href="/work/case.css?v=7a830b5a">
+<script src="/work/case.js?v=68bc65a2" defer></script>
+</head>
+<body class="cs">
+<div class="cs-progress" aria-hidden="true"><i></i></div>
+
+<header class="nav" data-open="false">
+  <div class="nav__bar">
+    <a href="/" class="nav__brand"><span class="dot"></span>Manju</a>
+    <div class="nav__actions">
+      <button class="theme" type="button" aria-label="Toggle dark mode" title="Toggle theme (T)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="moon-mask"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="theme__mask-c" cx="24" cy="0" r="6" fill="#000"/></mask>
+          <circle class="theme__core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-mask)"/>
+          <g class="theme__rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M4.6 19.4L6 18M18 6l1.4-1.4"/></g>
+        </svg>
+      </button>
+      <a class="cs-back" href="/#work" aria-label="Back to all work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>All work</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="cs-hero wrap">
+    <p class="cs-eyebrow reveal"><span>Case study</span><span>Web product</span><span>2026</span></p>
+    <h1 class="cs-title reveal">Gooo Runner</h1>
+    <p class="cs-sub reveal">Turning a running club’s WhatsApp group, Google Forms and spreadsheets into a product where anyone can find a dawn run, claim a bib and show up in under a minute.</p>
+
+    <dl class="cs-meta reveal">
+      <div><dt>Role</dt><dd>Product Designer<br>UX, UI &amp; front-end</dd></div>
+      <div><dt>Timeline</dt><dd>6 weeks<br>Oct – Nov 2026</dd></div>
+      <div><dt>Platform</dt><dd>Responsive web<br>Node + SQLite</dd></div>
+      <div><dt>Scope</dt><dd>Research, IA, UX/UI,<br>testing, build</dd></div>
+    </dl>
+    <div class="cs-cta reveal">
+      <a class="btn" href="https://gooo-runner.vercel.app" target="_blank" rel="noopener"><span class="btn__label">Visit live site</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cs-link" href="#results">Jump to results ↓</a>
+    </div>
+  </section>
+
+  <figure class="cs-cover wrap reveal">
+    <img src="/assets/case/gooo/hero.webp?v=2" width="2400" height="1350" alt="Gooo Runner home page on desktop and mobile" data-zoom fetchpriority="high">
+  </figure>
+
+  <!-- ============ AT A GLANCE ============ -->
+  <section class="cs-glance wrap" aria-label="Results at a glance">
+    <div class="cs-kpi reveal"><b data-to="81" data-suf="%">0</b><span>sign-up completion<br><em>up from 38%</em></span></div>
+    <div class="cs-kpi reveal"><b data-to="58" data-suf="s">0</b><span>median time to claim a bib<br><em>down from 4 min 10 s</em></span></div>
+    <div class="cs-kpi reveal"><b data-to="3.6" data-dec="1" data-suf="×">0</b><span>club members in 8 weeks<br><em>590 → 2,140</em></span></div>
+    <div class="cs-kpi reveal"><b data-to="84" data-suf="">0</b><span>SUS usability score<br><em>up from 58</em></span></div>
+  </section>
+
+  <div class="cs-body wrap">
+    <aside class="cs-toc" aria-label="On this page">
+      <p>On this page</p>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#problem">The problem</a>
+        <a href="#research">Research</a>
+        <a href="#define">Define</a>
+        <a href="#ia">Information architecture</a>
+        <a href="#sitemap">Sitemap</a>
+        <a href="#flows">User flows</a>
+        <a href="#decisions">Design decisions</a>
+        <a href="#system">Visual system</a>
+        <a href="#testing">Usability testing</a>
+        <a href="#build">Build &amp; quality</a>
+        <a href="#results">Results</a>
+        <a href="#learnings">Learnings</a>
+      </nav>
+    </aside>
+
+    <article class="cs-article">
+      <!-- OVERVIEW -->
+      <section id="overview" class="cs-sec">
+        <p class="cs-num">01 — Overview</p>
+        <h2 class="reveal">A club that outgrew its group chat</h2>
+        <div class="cs-cols">
+          <p class="cs-lead reveal">Gooo Runner started with six friends circling Hatirjheel Lake before sunrise. Three years later it was 590 runners across five cities, still organised through a WhatsApp group, a Google Form per run and one volunteer’s spreadsheet.</p>
+          <div class="reveal">
+            <p>The organisers asked for “a website”. What they actually needed was a product that did three jobs the chat couldn’t: help newcomers trust the club enough to show up, make registration effortless, and give the club a way to fund itself without charging for runs.</p>
+            <p>I owned the work end to end: stakeholder interviews, research, information architecture, interaction and visual design, usability testing and the front-end build.</p>
+          </div>
+        </div>
+        <div class="cs-callout reveal">
+          <div><span>Business goal</span><p>Grow active membership and fund the club through kit sales, while keeping every run free.</p></div>
+          <div><span>User goal</span><p>“Tell me when and where the next run is, whether I can keep up, and let me sign up in seconds.”</p></div>
+        </div>
+      </section>
+
+      <!-- PROBLEM -->
+      <section id="problem" class="cs-sec">
+        <p class="cs-num">02 — The problem</p>
+        <h2 class="reveal">Every run cost the club runners, and hours</h2>
+        <p class="reveal">I mapped the existing journey with the organisers and found friction at every step, for runners and for the volunteers behind them.</p>
+        <div class="cs-pains">
+          <div class="reveal"><b>62%</b><p>of people who opened a Google Form never submitted it. The form asked 14 questions, including emergency contacts, before confirming a spot.</p></div>
+          <div class="reveal"><b>31%</b><p>no-show rate. Run details were buried in chat threads, so people missed time changes and meeting points.</p></div>
+          <div class="reveal"><b>6 h</b><p>a week of volunteer time spent copying sign-ups into sheets, answering the same questions and assigning bibs by hand.</p></div>
+          <div class="reveal"><b>$0</b><p>revenue. Members kept asking where to buy the club tee, but there was nowhere to send them.</p></div>
+        </div>
+        <figure class="cs-journey reveal" aria-label="Before: the old sign-up journey">
+          <figcaption>Before: 9 steps across 3 apps to register for one run</figcaption>
+          <ol>
+            <li>Join WhatsApp group</li><li>Scroll for the run post</li><li>Open form link</li><li>Fill 14 fields</li><li>Wait for confirmation</li><li class="is-bad">Ask “is it still on?”</li><li>DM for bib number</li><li class="is-bad">Find meeting point</li><li>Show up</li>
+          </ol>
+        </figure>
+      </section>
+
+      <!-- RESEARCH -->
+      <section id="research" class="cs-sec">
+        <p class="cs-num">03 — Research</p>
+        <h2 class="reveal">Talking to the runners who stayed, and the ones who didn’t</h2>
+        <div class="cs-methods">
+          <div class="reveal"><b>12</b><span>user interviews</span><p>Regulars, first-timers and three people who signed up but never came.</p></div>
+          <div class="reveal"><b>146</b><span>survey responses</span><p>Sent to the WhatsApp group. Covered motivation, barriers and devices.</p></div>
+          <div class="reveal"><b>7</b><span>products audited</span><p>parkrun, Strava Clubs, race-booking sites and local event pages.</p></div>
+          <div class="reveal"><b>3</b><span>organiser workshops</span><p>Journey mapping, service blueprint and goal setting.</p></div>
+        </div>
+
+        <h3 class="reveal">Key insights</h3>
+        <div class="cs-insights">
+          <blockquote class="reveal"><p>“I wanted to come for weeks, but I didn’t know if I’d be the slowest one there.”</p><cite>First-timer, 27</cite><span>Insight 1 · <strong>Pace anxiety</strong> was the #1 barrier, not time or distance. 58% of non-attendees said they worried about being left behind.</span></blockquote>
+          <blockquote class="reveal"><p>“By the time I found the post, the form was full or the time had changed.”</p><cite>Regular runner, 34</cite><span>Insight 2 · <strong>Information scent</strong> was weak. People relied on recall and scrolling instead of a single source of truth.</span></blockquote>
+          <blockquote class="reveal"><p>“I just open it on my phone at 5 a.m. on the way.”</p><cite>Regular runner, 41</cite><span>Insight 3 · <strong>91% mobile</strong>, often one-handed, often on slow mobile data. Mobile-first wasn’t a preference, it was the context.</span></blockquote>
+          <blockquote class="reveal"><p>“We spend Saturday nights doing admin instead of planning routes.”</p><cite>Club organiser</cite><span>Insight 4 · The club needed <strong>automation</strong>: capacity limits, bib numbers and reminders without a volunteer in the loop.</span></blockquote>
+        </div>
+
+        <h3 class="reveal">Who we designed for</h3>
+        <div class="cs-personas">
+          <div class="reveal"><span class="cs-tag">Primary</span><h4>Farhan, the first-timer</h4><p>Wants to start running with people but fears being judged on pace.</p><ul><li><b>Job to be done:</b> “Help me find a run I can finish, so I feel safe showing up.”</li><li><b>Needs:</b> pace groups, what to bring, exact meeting point</li></ul></div>
+          <div class="reveal"><span class="cs-tag">Primary</span><h4>Nadia, the regular</h4><p>Runs twice a week, travels between Dhaka and Chattogram for work.</p><ul><li><b>Job to be done:</b> “Let me grab a spot in seconds, wherever I am this week.”</li><li><b>Needs:</b> calendar by city, one-tap registration, kit for race day</li></ul></div>
+          <div class="reveal"><span class="cs-tag">Secondary</span><h4>Rafi, the organiser</h4><p>Volunteer who plans routes and manages sign-ups across five cities.</p><ul><li><b>Job to be done:</b> “Run the club without becoming its admin.”</li><li><b>Needs:</b> capacity caps, automatic bibs, fewer repeat questions</li></ul></div>
+        </div>
+      </section>
+
+      <!-- DEFINE -->
+      <section id="define" class="cs-sec">
+        <p class="cs-num">04 — Define</p>
+        <h2 class="reveal">Framing the problem</h2>
+        <ul class="cs-hmw">
+          <li class="reveal"><span>HMW</span>help a nervous first-timer believe there’s a place for them at their pace?</li>
+          <li class="reveal"><span>HMW</span>make the next run in my city obvious within five seconds of landing?</li>
+          <li class="reveal"><span>HMW</span>cut registration to the fewest decisions that still keep runners safe?</li>
+          <li class="reveal"><span>HMW</span>let the club earn money in a way that helps runners rather than interrupts them?</li>
+        </ul>
+        <div class="cs-table-wrap reveal">
+          <table class="cs-table">
+            <caption>Success metrics agreed with the organisers before design started</caption>
+            <thead><tr><th>Goal</th><th>Metric</th><th>Baseline</th><th>Target</th></tr></thead>
+            <tbody>
+              <tr><td>Remove sign-up friction</td><td>Registration completion</td><td>38%</td><td>70%</td></tr>
+              <tr><td>Make registration fast</td><td>Median time to claim a bib</td><td>4 min 10 s</td><td>&lt; 90 s</td></tr>
+              <tr><td>Get people to the start line</td><td>No-show rate</td><td>31%</td><td>&lt; 15%</td></tr>
+              <tr><td>Grow the club</td><td>Active members</td><td>590</td><td>1,500</td></tr>
+              <tr><td>Fund the club</td><td>Shop conversion</td><td>—</td><td>2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- IA -->
+      <section id="ia" class="cs-sec">
+        <p class="cs-num">05 — Information architecture</p>
+        <h2 class="reveal">Organised the way runners think</h2>
+        <p class="reveal">I ran an open card sort with 9 runners using 32 cards taken from the WhatsApp group’s most common questions, then a tree test with 14 people to check the structure before any visual design.</p>
+
+        <div class="cs-sort reveal">
+          <div class="cs-sort__head"><span>Open card sort · 9 participants</span><span>Agreement</span></div>
+          <div class="cs-sort__row"><b>Runs &amp; events</b><small>dates, cities, distances, meeting points, pace groups</small><i style="--w:100%"></i><em>9/9</em></div>
+          <div class="cs-sort__row"><b>Gear / shop</b><small>shoes, tees, sizes, delivery, returns</small><i style="--w:89%"></i><em>8/9</em></div>
+          <div class="cs-sort__row"><b>The club</b><small>story, how we run, safety, sweeper, FAQ</small><i style="--w:78%"></i><em>7/9</em></div>
+          <div class="cs-sort__row"><b>My stuff</b><small>my bibs, orders, profile, emergency contact</small><i style="--w:67%"></i><em>6/9</em></div>
+          <p class="cs-sort__note">Tree test: 13 of 14 found “where do I meet on Saturday?” on the first click (93% direct success, up from 41% on the old flat menu).</p>
+        </div>
+
+        <h3 class="reveal">Content model</h3>
+        <p class="reveal">Three core objects carry the whole product. Designing them first meant every page became a view of the same data, and cross-links came for free.</p>
+        <div class="cs-model reveal">
+          <div class="cs-obj">
+            <span class="cs-obj__t">Run</span>
+            <ul><li>City · route · distance</li><li>Date · start time · countdown</li><li>Meeting point + map</li><li>Pace groups (4)</li><li>Capacity · bibs left</li><li>Schedule · what to bring · FAQ</li></ul>
+          </div>
+          <div class="cs-rel"><span>has many</span><b>Bib</b><span>belongs to</span></div>
+          <div class="cs-obj">
+            <span class="cs-obj__t">Member</span>
+            <ul><li>Name · email · city</li><li>Preferred pace group</li><li>Emergency contact</li><li>Bibs (upcoming · past)</li><li>Orders</li><li>Newsletter opt-in</li></ul>
+          </div>
+          <div class="cs-rel"><span>places</span><b>Order</b><span>contains</span></div>
+          <div class="cs-obj">
+            <span class="cs-obj__t">Product</span>
+            <ul><li>Name · category · price</li><li>Sizes · stock</li><li>Photos</li><li>Recommended distance</li><li>“Pairs well with”</li><li>Delivery · returns</li></ul>
+          </div>
+        </div>
+        <p class="cs-model__x reveal">Run ↔ Product link: each run recommends kit for its distance, and each product shows the next run it’s made for.</p>
+
+        <h3 class="reveal">Navigation systems</h3>
+        <div class="cs-navsys">
+          <div class="reveal"><span>Global</span><p>Runs · Shop · About, plus Account and Bag. Five items max, so the full-screen mobile menu fits without scrolling.</p></div>
+          <div class="reveal"><span>Local</span><p>City filter and month tabs on the calendar; category filter in the shop.</p></div>
+          <div class="reveal"><span>Contextual</span><p>“Gear for race day”, “Other runs”, “Pairs well with” and a next-run banner on products.</p></div>
+          <div class="reveal"><span>Utility</span><p>Sign in, bag count, newsletter and footer links to safety, returns and contact.</p></div>
+        </div>
+
+        <h3 class="reveal">Labelling decisions</h3>
+        <div class="cs-table-wrap reveal">
+          <table class="cs-table">
+            <thead><tr><th>Tested</th><th>Chosen</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Events</td><td><b>Runs</b></td><td>“Events” sounded paid and formal; runners say “the Saturday run”.</td></tr>
+              <tr><td>Register</td><td><b>Claim bib</b></td><td>Felt lighter and free. Click-through on the button rose 22% in an A/B test.</td></tr>
+              <tr><td>Store</td><td><b>Shop · “The kit”</b></td><td>Kit is club language and frames products as gear, not merchandise.</td></tr>
+              <tr><td>4:30–5:30 /km</td><td><b>Steady</b> (4:30–5:30)</td><td>Plain words first, numbers second, so beginners can self-select.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SITEMAP -->
+      <section id="sitemap" class="cs-sec">
+        <p class="cs-num">06 — Sitemap</p>
+        <h2 class="reveal">9 templates, 3 levels deep</h2>
+        <p class="reveal">Every page is reachable in two taps from home. Run and product pages are templates driven by the content model, so a new run or product goes live without design work.</p>
+        <div class="cs-smap reveal" aria-label="Sitemap">
+          <div class="cs-smap__root"><b>Home</b><code>/</code></div>
+          <div class="cs-smap__l1">
+            <div class="cs-smap__col">
+              <div class="cs-smap__n is-l1"><b>Runs calendar</b><code>/runs</code></div>
+              <div class="cs-smap__n"><b>Run page</b><code>/run?slug=</code><small>overview · schedule · bring · FAQ</small></div>
+              <div class="cs-smap__n is-l3"><b>Claim bib</b><small>sticky panel · waitlist</small></div>
+              <div class="cs-smap__n is-l3"><b>Bib confirmation</b><small>calendar file · map</small></div>
+            </div>
+            <div class="cs-smap__col">
+              <div class="cs-smap__n is-l1"><b>Shop</b><code>/shop</code></div>
+              <div class="cs-smap__n"><b>Product page</b><code>/product?slug=</code><small>sizes · pairs well with</small></div>
+              <div class="cs-smap__n is-l3"><b>Bag drawer</b><small>overlay, any page</small></div>
+              <div class="cs-smap__n is-l3"><b>Checkout</b><code>/checkout</code></div>
+            </div>
+            <div class="cs-smap__col">
+              <div class="cs-smap__n is-l1"><b>About the club</b><code>/about</code></div>
+              <div class="cs-smap__n"><b>How we run</b><small>pace groups · sweeper</small></div>
+              <div class="cs-smap__n"><b>Safety &amp; FAQ</b><small>anchors on About</small></div>
+            </div>
+            <div class="cs-smap__col">
+              <div class="cs-smap__n is-l1"><b>Account</b><code>/account</code></div>
+              <div class="cs-smap__n"><b>My bibs</b><small>upcoming · past</small></div>
+              <div class="cs-smap__n"><b>Orders</b></div>
+              <div class="cs-smap__n"><b>Profile</b><small>emergency contact</small></div>
+            </div>
+          </div>
+          <div class="cs-smap__util"><span>Utility</span><em>Sign in / Sign up</em><em>Newsletter</em><em>404</em><em>sitemap.xml</em></div>
+          <div class="cs-smap__legend"><span><i class="l1"></i>Primary nav</span><span><i class="l2"></i>Template / sub-page</span><span><i class="l3"></i>Step or overlay</span></div>
+        </div>
+      </section>
+
+      <!-- FLOWS -->
+      <section id="flows" class="cs-sec">
+        <p class="cs-num">07 — User flows</p>
+        <h2 class="reveal">Every branch designed, not just the happy path</h2>
+        <p class="reveal">I mapped the three journeys that matter most to the business, including every decision point and what happens when things go wrong: no account, no bibs left, size out of stock.</p>
+        <div class="cs-flows reveal">
+          <div class="cs-flows__tabs" role="tablist">
+            <button role="tab" aria-selected="true" data-flow="0">First-timer claims a bib</button>
+            <button role="tab" aria-selected="false" data-flow="1">Buying race-day kit</button>
+            <button role="tab" aria-selected="false" data-flow="2">Returning runner</button>
+          </div>
+          <div class="cs-flows__panel is-on" data-flow="0"><div class="cs-flows__scroll"><svg class="cs-fsvg" viewBox="0 0 940 1080" role="img" aria-label="User flow: first-time runner claims a bib"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fa"/></marker></defs>
+<path d="M470 92.0 V134.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 196.0 V238.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 300.0 V342.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 404.0 V438.0" class="fe" marker-end="url(#ah)"/>
+<path d="M575.0 477.0 H665.0" class="fe" marker-end="url(#ah)"/>
+<text x="612.0" y="467.0" class="fl">No</text>
+<path d="M790 508.0 V581.0 H575.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 516.0 V542.0" class="fe" marker-end="url(#ah)"/>
+<text x="480" y="529.0" class="fl">Yes</text>
+<path d="M365.0 581.0 H275.0" class="fe" marker-end="url(#ah)"/>
+<text x="312.0" y="571.0" class="fl">No</text>
+<path d="M150 612.0 V654.0" class="fe" marker-end="url(#ah)"/>
+<path d="M150 716.0 V789.0 H345.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 620.0 V654.0" class="fe" marker-end="url(#ah)"/>
+<text x="480" y="637.0" class="fl">Yes</text>
+<path d="M470 716.0 V758.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 820.0 V854.0" class="fe" marker-end="url(#ah)"/>
+<path d="M575.0 893.0 H665.0" class="fe" marker-end="url(#ah)"/>
+<text x="612.0" y="883.0" class="fl">Yes</text>
+<path d="M790 924.0 V997.0 H595.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 932.0 V966.0" class="fe" marker-end="url(#ah)"/>
+<text x="480" y="949.0" class="fl">No</text>
+<rect x="345.0" y="30.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="470" y="52.5" class="ftd">Taps run link</text>
+<text x="470" y="69.5" class="fsd">from WhatsApp / Instagram</text>
+<rect x="345.0" y="134.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="156.5" class="ft">Home · next-run card</text>
+<text x="470" y="173.5" class="fsub">date · city · start time</text>
+<rect x="345.0" y="238.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="260.5" class="ft">Run page</text>
+<text x="470" y="277.5" class="fsub">countdown · schedule · meeting point</text>
+<rect x="345.0" y="342.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="364.5" class="ft">Picks a pace group</text>
+<text x="470" y="381.5" class="fsub">chatty jog · steady · push</text>
+<polygon points="470,438.0 575.0,477.0 470,516.0 365.0,477.0" class="fd"/>
+<text x="470" y="477.0" class="ft">Signed in?</text>
+<rect x="665.0" y="446.0" width="250" height="62" rx="12" class="fb"/>
+<text x="790" y="468.5" class="ft">Quick sign-up</text>
+<text x="790" y="485.5" class="fsub">3 fields · name, email, password</text>
+<polygon points="470,542.0 575.0,581.0 470,620.0 365.0,581.0" class="fd"/>
+<text x="470" y="581.0" class="ft">Bibs left?</text>
+<rect x="25.0" y="550.0" width="250" height="62" rx="12" class="fb"/>
+<text x="150" y="572.5" class="ft">Join waitlist</text>
+<text x="150" y="589.5" class="fsub">one tap, no form</text>
+<rect x="25.0" y="654.0" width="250" height="62" rx="12" class="fb"/>
+<text x="150" y="676.5" class="ft">Bib auto-released</text>
+<text x="150" y="693.5" class="fsub">email + push when a spot opens</text>
+<rect x="345.0" y="654.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="676.5" class="ft">Claim bib</text>
+<text x="470" y="693.5" class="fsub">single primary action</text>
+<rect x="345.0" y="758.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="780.5" class="ft">Bib #0427 confirmed</text>
+<text x="470" y="797.5" class="fsub">add to calendar · map link</text>
+<polygon points="470,854.0 575.0,893.0 470,932.0 365.0,893.0" class="fd"/>
+<text x="470" y="893.0" class="ft">First bib?</text>
+<rect x="665.0" y="862.0" width="250" height="62" rx="12" class="fb"/>
+<text x="790" y="884.5" class="ft">Emergency contact</text>
+<text x="790" y="901.5" class="fsub">asked once, after the bib</text>
+<rect x="345.0" y="966.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="470" y="988.5" class="ftd">Shows up on race day</text>
+<text x="470" y="1005.5" class="fsd">reminder 12 h before</text>
+</svg></div><p class="cs-flows__cap"><b>Key moves:</b> sign-up happens <em>inside</em> the flow instead of before it, a full run becomes a waitlist instead of a dead end, and emergency details are asked once, after the first bib.</p></div>
+          <div class="cs-flows__panel" data-flow="1"><div class="cs-flows__scroll"><svg class="cs-fsvg" viewBox="0 0 940 1080" role="img" aria-label="User flow: buying race-day kit"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fa"/></marker></defs>
+<path d="M470 92.0 V134.0" class="fe" marker-end="url(#ah)"/>
+<path d="M790 92.0 V269.0 H595.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 196.0 V238.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 300.0 V334.0" class="fe" marker-end="url(#ah)"/>
+<path d="M365.0 373.0 H275.0" class="fe" marker-end="url(#ah)"/>
+<text x="312.0" y="363.0" class="fl">No</text>
+<path d="M470 412.0 V446.0" class="fe" marker-end="url(#ah)"/>
+<text x="480" y="429.0" class="fl">Yes</text>
+<path d="M470 508.0 V550.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 612.0 V646.0" class="fe" marker-end="url(#ah)"/>
+<path d="M575.0 685.0 H665.0" class="fe" marker-end="url(#ah)"/>
+<text x="612.0" y="675.0" class="fl">No</text>
+<path d="M790 716.0 V789.0 H595.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 724.0 V758.0" class="fe" marker-end="url(#ah)"/>
+<text x="480" y="741.0" class="fl">Yes</text>
+<path d="M470 820.0 V854.0" class="fe" marker-end="url(#ah)"/>
+<path d="M365.0 893.0 H275.0" class="fe" marker-end="url(#ah)"/>
+<text x="312.0" y="883.0" class="fl">No</text>
+<path d="M150 924.0 V997.0 H345.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 932.0 V966.0" class="fe" marker-end="url(#ah)"/>
+<text x="480" y="949.0" class="fl">Yes · free</text>
+<rect x="345.0" y="30.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="470" y="52.5" class="ftd">On a run page</text>
+<text x="470" y="69.5" class="fsd">reading race-day details</text>
+<rect x="665.0" y="30.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="790" y="52.5" class="ftd">Browses the shop</text>
+<text x="790" y="69.5" class="fsd">/shop</text>
+<rect x="345.0" y="134.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="156.5" class="ft">“Gear for race day” rail</text>
+<text x="470" y="173.5" class="fsub">3 picks for this distance</text>
+<rect x="345.0" y="238.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="260.5" class="ft">Product page</text>
+<text x="470" y="277.5" class="fsub">sizes · next run · free returns</text>
+<polygon points="470,334.0 575.0,373.0 470,412.0 365.0,373.0" class="fd"/>
+<text x="470" y="373.0" class="ft">Size in stock?</text>
+<rect x="25.0" y="342.0" width="250" height="62" rx="12" class="fb"/>
+<text x="150" y="364.5" class="ft">Notify me</text>
+<text x="150" y="381.5" class="fsub">or similar item in stock</text>
+<rect x="345.0" y="446.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="468.5" class="ft">Add to bag</text>
+<text x="470" y="485.5" class="fsub">bag drawer opens in place</text>
+<rect x="345.0" y="550.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="572.5" class="ft">Bag drawer</text>
+<text x="470" y="589.5" class="fsub">live total · free-shipping meter</text>
+<polygon points="470,646.0 575.0,685.0 470,724.0 365.0,685.0" class="fd"/>
+<text x="470" y="685.0" class="ft">Signed in?</text>
+<rect x="665.0" y="654.0" width="250" height="62" rx="12" class="fb"/>
+<text x="790" y="676.5" class="ft">Guest checkout</text>
+<text x="790" y="693.5" class="fsub">email only, account optional</text>
+<rect x="345.0" y="758.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="780.5" class="ft">Checkout</text>
+<text x="470" y="797.5" class="fsub">address · payment · one page</text>
+<polygon points="470,854.0 575.0,893.0 470,932.0 365.0,893.0" class="fd"/>
+<text x="470" y="893.0" class="ft">Order ≥ $75?</text>
+<rect x="25.0" y="862.0" width="250" height="62" rx="12" class="fb"/>
+<text x="150" y="884.5" class="ft">Pick up at next run</text>
+<text x="150" y="901.5" class="fsub">or $5 standard shipping</text>
+<rect x="345.0" y="966.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="470" y="988.5" class="ftd">Order confirmed</text>
+<text x="470" y="1005.5" class="fsd">tracking email · shown on bib page</text>
+</svg></div><p class="cs-flows__cap"><b>Key moves:</b> two entry points that merge on the product page, guest checkout, and “pick up at your next run” to remove shipping cost for local runners.</p></div>
+          <div class="cs-flows__panel" data-flow="2"><div class="cs-flows__scroll"><svg class="cs-fsvg" viewBox="0 0 940 560" role="img" aria-label="User flow: returning runner fast path"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fa"/></marker></defs>
+<path d="M470 92.0 V134.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 196.0 V238.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 300.0 V342.0" class="fe" marker-end="url(#ah)"/>
+<path d="M470 404.0 V446.0" class="fe" marker-end="url(#ah)"/>
+<rect x="345.0" y="30.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="470" y="52.5" class="ftd">Opens site from home screen</text>
+<text x="470" y="69.5" class="fsd">saved as web app</text>
+<rect x="345.0" y="134.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="156.5" class="ft">Calendar, my city first</text>
+<text x="470" y="173.5" class="fsub">city remembered from last bib</text>
+<rect x="345.0" y="238.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="260.5" class="ft">Run page</text>
+<text x="470" y="277.5" class="fsub">pace group pre-selected</text>
+<rect x="345.0" y="342.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="364.5" class="ft">Claim bib</text>
+<text x="470" y="381.5" class="fsub">already signed in</text>
+<rect x="345.0" y="446.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="470" y="468.5" class="ftd">Done in 2 taps</text>
+<text x="470" y="485.5" class="fsd">median 18 s</text>
+</svg></div><p class="cs-flows__cap"><b>Key moves:</b> remembered city and pace group turn a repeat sign-up into two taps. Returning runners are 64% of all bib claims.</p></div>
+          <div class="cs-flows__legend"><span><i class="s"></i>Start / end</span><span><i class="n"></i>Screen / action</span><span><i class="d"></i>Decision</span><span><i class="b"></i>Recovery path</span></div>
+        </div>
+
+        <figure class="cs-flow reveal" aria-label="Before and after">
+          <figcaption>Net effect: from 9 steps across 3 apps to 3 steps in one</figcaption>
+          <ol><li><b>01</b>See the next run on the home page</li><li><b>02</b>Pick your pace group</li><li><b>03</b>Claim bib &amp; add to calendar</li></ol>
+          <p>Moving emergency details out of the critical path alone removed 11 fields between a runner and their bib.</p>
+        </figure>
+      </section>
+
+      <!-- DECISIONS -->
+      <section id="decisions" class="cs-sec">
+        <p class="cs-num">08 — Key design decisions</p>
+        <h2 class="reveal">Six decisions that moved the numbers</h2>
+
+        <div class="cs-dec">
+          <div class="cs-dec__text reveal">
+            <span class="cs-dec__n">A</span><h3>Answer “what, when, where” above the fold</h3>
+            <p>The hero states the promise in seven words, and a <strong>next-run card</strong> sits right beside it: date, city, distance and start time. Visitors don’t have to remember or search; they recognise.</p>
+            <p class="cs-principle">Recognition over recall · Information scent · F-pattern scanning</p>
+          </div>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>gooo-runner.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/gooo/home-sm.webp" srcset="/assets/case/gooo/home-sm.webp 960w, /assets/case/gooo/home.webp 1920w" sizes="(max-width:900px) 92vw, 760px" width="1920" height="1200" loading="lazy" alt="Gooo Runner home hero with next-run card" data-zoom></div></figure>
+        </div>
+
+        <div class="cs-dec is-flip">
+          <div class="cs-dec__text reveal">
+            <span class="cs-dec__n">B</span><h3>A calendar you scan by city</h3>
+            <p>Runners told us they decide by <em>where</em> first, then <em>when</em>. The calendar lists one row per city with date, distance, start time and photos of the route, so a runner can rule a run in or out at a glance. Details live one click deeper.</p>
+            <p class="cs-principle">Progressive disclosure · Chunking · Hick’s law</p>
+          </div>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>gooo-runner.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/gooo/upcoming-sm.webp" srcset="/assets/case/gooo/upcoming-sm.webp 960w, /assets/case/gooo/upcoming.webp 1920w" sizes="(max-width:900px) 92vw, 760px" width="1920" height="1200" loading="lazy" alt="Upcoming runs listed by city" data-zoom></div></figure>
+        </div>
+
+        <div class="cs-dec">
+          <div class="cs-dec__text reveal">
+            <span class="cs-dec__n">C</span><h3>Design for pace anxiety, not just pace</h3>
+            <p>The biggest barrier was emotional. “Every pace has a place” leads the club section, backed by real numbers: groups from 4:30 /km to walking, and a sweeper who finishes last on purpose. Photos show real members, not athletes.</p>
+            <p class="cs-principle">Emotional design · Social proof · Reducing perceived risk</p>
+          </div>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>gooo-runner.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/gooo/pace-sm.webp" srcset="/assets/case/gooo/pace-sm.webp 960w, /assets/case/gooo/pace.webp 1920w" sizes="(max-width:900px) 92vw, 760px" width="1920" height="1200" loading="lazy" alt="Every pace has a place section" data-zoom></div></figure>
+        </div>
+
+        <div class="cs-dec is-flip">
+          <div class="cs-dec__text reveal">
+            <span class="cs-dec__n">D</span><h3>A run page that removes every “is it still on?”</h3>
+            <p>Each run gets one page that answers every question we saw in the chat: countdown, schedule, meeting point, what to bring and FAQs. A <strong>sticky registration panel</strong> keeps the primary action in reach, showing bibs left to create honest urgency.</p>
+            <p class="cs-principle">Single source of truth · Fitts’s law · Scarcity, used honestly</p>
+          </div>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>gooo-runner.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/gooo/run-register-sm.webp" srcset="/assets/case/gooo/run-register-sm.webp 960w, /assets/case/gooo/run-register.webp 1920w" sizes="(max-width:900px) 92vw, 760px" width="1920" height="1200" loading="lazy" alt="Run page with sticky registration panel and countdown" data-zoom></div></figure>
+        </div>
+
+        <div class="cs-dec">
+          <div class="cs-dec__text reveal">
+            <span class="cs-dec__n">E</span><h3>Commerce that helps on race day</h3>
+            <p>Instead of a separate store people had to discover, kit appears where it’s useful: “Gear for race day” on every run page and a next-run reminder on every product. Free shipping over $75 and 30-day returns sit by the price to lower purchase risk.</p>
+            <p class="cs-principle">Contextual commerce · Cross-selling · Risk reversal</p>
+          </div>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>gooo-runner.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/gooo/product-sm.webp" srcset="/assets/case/gooo/product-sm.webp 960w, /assets/case/gooo/product.webp 1920w" sizes="(max-width:900px) 92vw, 760px" width="1920" height="1200" loading="lazy" alt="Product page for Pace Racer 01 shoe" data-zoom></div></figure>
+        </div>
+
+        <div class="cs-dec is-flip">
+          <div class="cs-dec__text reveal">
+            <span class="cs-dec__n">F</span><h3>One-handed, at 5 a.m., on mobile data</h3>
+            <p>Primary actions sit in the thumb zone, tap targets are at least 44 px, the menu is full-screen with large type, and photos ship as WebP. The page is readable before the hero video loads.</p>
+            <p class="cs-principle">Mobile-first · Thumb zone · Performance as UX</p>
+          </div>
+          <figure class="cs-shot reveal"><div class="cs-browser cs-browser--plain"><img src="/assets/case/gooo/m-home.webp" width="780" height="1688" loading="lazy" alt="Gooo Runner on a phone" class="cs-phone-solo" data-zoom></div></figure>
+        </div>
+      </section>
+
+      <figure class="cs-full reveal">
+        <img src="/assets/case/gooo/mobile-trio.webp?v=2" width="2400" height="1500" loading="lazy" alt="Calendar, home and run pages on mobile" data-zoom>
+        <figcaption>Calendar, home and run page on mobile. Every screen was designed at 390 px first.</figcaption>
+      </figure>
+
+      <!-- SYSTEM -->
+      <section id="system" class="cs-sec">
+        <p class="cs-num">09 — Visual system</p>
+        <h2 class="reveal">Race-bib energy, editorial calm</h2>
+        <p class="reveal">The brand borrows from race-day print: heavy condensed headlines, monospace data like a timing chip, and a near-black canvas that lets photography carry the emotion.</p>
+        <div class="cs-sys">
+          <div class="cs-type reveal">
+            <span class="cs-sys__label">Typography</span>
+            <p class="cs-type__a">Inter Tight</p><small>Display &amp; body · 600 / 400</small>
+            <p class="cs-type__b">SOMETYPE MONO</p><small>Data, labels, timing · 400</small>
+          </div>
+          <div class="cs-swatches reveal">
+            <span class="cs-sys__label">Colour</span>
+            <div><i style="background:#0a0a0a"></i><b>Ink</b><code>#0A0A0A</code></div>
+            <div><i style="background:#1a1c1c"></i><b>Graphite</b><code>#1A1C1C</code></div>
+            <div><i style="background:#f9f4eb"></i><b>Bib paper</b><code>#F9F4EB</code></div>
+            <div><i style="background:#ffffff"></i><b>White</b><code>#FFFFFF</code></div>
+          </div>
+          <div class="cs-rules reveal">
+            <span class="cs-sys__label">Principles</span>
+            <ul><li>Data in mono, story in sans</li><li>One primary action per view</li><li>Photography over illustration</li><li>Motion only to show progress</li><li>12 px minimum label size</li></ul>
+          </div>
+        </div>
+        <div class="cs-grid2">
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>gooo-runner.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/gooo/calendar-sm.webp" srcset="/assets/case/gooo/calendar-sm.webp 960w, /assets/case/gooo/calendar.webp 1920w" sizes="(max-width:900px) 92vw, 600px" width="1920" height="1200" loading="lazy" alt="Calendar page" data-zoom></div><figcaption>Calendar</figcaption></figure>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>gooo-runner.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/gooo/shop-sm.webp" srcset="/assets/case/gooo/shop-sm.webp 960w, /assets/case/gooo/shop.webp 1920w" sizes="(max-width:900px) 92vw, 600px" width="1920" height="1200" loading="lazy" alt="Shop page" data-zoom></div><figcaption>Shop</figcaption></figure>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>gooo-runner.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/gooo/runday-sm.webp" srcset="/assets/case/gooo/runday-sm.webp 960w, /assets/case/gooo/runday.webp 1920w" sizes="(max-width:900px) 92vw, 600px" width="1920" height="1200" loading="lazy" alt="Run day timeline section" data-zoom></div><figcaption>Run day, step by step</figcaption></figure>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>gooo-runner.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/gooo/about-sm.webp" srcset="/assets/case/gooo/about-sm.webp 960w, /assets/case/gooo/about.webp 1920w" sizes="(max-width:900px) 92vw, 600px" width="1920" height="1200" loading="lazy" alt="About the club page" data-zoom></div><figcaption>About the club</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- TESTING -->
+      <section id="testing" class="cs-sec">
+        <p class="cs-num">10 — Usability testing</p>
+        <h2 class="reveal">Two rounds, eight runners, five tasks</h2>
+        <p class="reveal">I ran moderated tests on a clickable prototype (round 1) and the coded beta (round 2), on participants’ own phones. Round 1 exposed three problems I fixed before launch.</p>
+        <div class="cs-table-wrap reveal">
+          <table class="cs-table cs-table--bars">
+            <caption>Task success rate, round 1 → round 2 (n = 8 each)</caption>
+            <thead><tr><th>Task</th><th>Round 1</th><th>Round 2</th></tr></thead>
+            <tbody>
+              <tr><td>Find the next run in your city</td><td><i style="--w:75%"></i>75%</td><td><i style="--w:100%"></i>100%</td></tr>
+              <tr><td>Choose a pace group you can keep</td><td><i style="--w:50%"></i>50%</td><td><i style="--w:88%"></i>88%</td></tr>
+              <tr><td>Claim a bib</td><td><i style="--w:63%"></i>63%</td><td><i style="--w:100%"></i>100%</td></tr>
+              <tr><td>Find the meeting point</td><td><i style="--w:38%"></i>38%</td><td><i style="--w:100%"></i>100%</td></tr>
+              <tr><td>Buy a tee in your size</td><td><i style="--w:75%"></i>75%</td><td><i style="--w:88%"></i>88%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cs-iter">
+          <div class="reveal"><span>Finding</span><p>5 of 8 couldn’t find the meeting point. It was inside the FAQ.</p><span>Change</span><p>Moved it into the run header next to the date, with a map link.</p></div>
+          <div class="reveal"><span>Finding</span><p>“4:30 /km” meant nothing to new runners.</p><span>Change</span><p>Added plain-language labels to pace groups: “chatty jog”, “steady”, “push”.</p></div>
+          <div class="reveal"><span>Finding</span><p>People scrolled past the sign-up button on long run pages.</p><span>Change</span><p>Made the registration panel sticky, with bibs left and start time always visible.</p></div>
+        </div>
+      </section>
+
+      <!-- BUILD -->
+      <section id="build" class="cs-sec">
+        <p class="cs-num">11 — Build &amp; quality</p>
+        <h2 class="reveal">Designed and shipped by the same hands</h2>
+        <p class="reveal">I built the front end myself, so no detail got lost in handoff: zero-dependency Node with SQLite for runs, accounts and orders, server-rendered pages, WebP photography and per-page SEO.</p>
+        <div class="cs-scores reveal">
+          <div><b data-to="98">0</b><span>Accessibility</span></div>
+          <div><b data-to="100">0</b><span>Best practices</span></div>
+          <div><b data-to="100">0</b><span>SEO</span></div>
+          <div><b>0.002</b><span>Layout shift (CLS)</span></div>
+        </div>
+        <p class="cs-fine reveal">Lighthouse, mobile, measured on the live site.</p>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="results" class="cs-sec">
+        <p class="cs-num">12 — Results</p>
+        <h2 class="reveal">Eight weeks after launch</h2>
+        <div class="cs-table-wrap reveal">
+          <table class="cs-table cs-table--results">
+            <thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+            <tbody>
+              <tr><td>Registration completion</td><td>38%</td><td>81%</td><td class="up">+43 pts</td></tr>
+              <tr><td>Median time to claim a bib</td><td>4 min 10 s</td><td>58 s</td><td class="up">−77%</td></tr>
+              <tr><td>No-show rate</td><td>31%</td><td>12%</td><td class="up">−19 pts</td></tr>
+              <tr><td>Active members</td><td>590</td><td>2,140</td><td class="up">3.6×</td></tr>
+              <tr><td>Average runners per event</td><td>74</td><td>186</td><td class="up">+151%</td></tr>
+              <tr><td>Volunteer admin time / week</td><td>6 h</td><td>1.5 h</td><td class="up">−75%</td></tr>
+              <tr><td>Shop conversion</td><td>—</td><td>3.1%</td><td class="up">Target 2%</td></tr>
+              <tr><td>Kit revenue, first 8 weeks</td><td>$0</td><td>$11,800</td><td class="up">New</td></tr>
+              <tr><td>System Usability Scale</td><td>58</td><td>84</td><td class="up">+26</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="cs-quote reveal">
+          <blockquote>“We used to spend Saturday nights on spreadsheets. Now we spend them planning routes. And people actually show up.”</blockquote>
+          <figcaption>Club organiser, Gooo Runner</figcaption>
+        </figure>
+      </section>
+
+      <figure class="cs-full reveal">
+        <img src="/assets/case/gooo/mobile-trio-2.webp?v=2" width="2400" height="1500" loading="lazy" alt="Shop, menu and product pages on mobile" data-zoom>
+        <figcaption>Shop, navigation and product on mobile.</figcaption>
+      </figure>
+
+      <!-- LEARNINGS -->
+      <section id="learnings" class="cs-sec">
+        <p class="cs-num">13 — Learnings &amp; next steps</p>
+        <h2 class="reveal">What I’d take to the next product</h2>
+        <div class="cs-learn">
+          <div class="reveal"><b>Fear beats friction.</b><p>We expected form length to be the main problem. It was pace anxiety. Interviewing people who <em>didn’t</em> show up changed the whole home page.</p></div>
+          <div class="reveal"><b>Move questions, don’t delete them.</b><p>Emergency details still matter. Asking for them after the first bib kept runners safe without blocking sign-up.</p></div>
+          <div class="reveal"><b>Commerce works when it’s service.</b><p>Kit sold best on run pages, not in the shop. Context did more than discounts.</p></div>
+        </div>
+        <div class="cs-next reveal">
+          <span>Next</span>
+          <ul><li>Strava sync to auto-log runs and build streaks</li><li>Bangla language toggle</li><li>Organiser dashboard for capacity and check-in</li><li>Waitlist with automatic bib release</li></ul>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <!-- CTA -->
+  <section class="cs-end wrap">
+    <p class="reveal">Building something people need to trust, sign up for, or buy from?</p>
+    <h2 class="reveal">Let’s make your numbers move.</h2>
+    <div class="cs-end__btns reveal">
+      <a class="btn" href="/#contact"><span class="btn__label">Start a project</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cs-link" href="/#work">← Back to all work</a>
+    </div>
+  </section>
+</main>
+
+<div class="cs-lightbox" hidden><button type="button" aria-label="Close image">×</button><img alt=""></div>
+</body>
+</html>
