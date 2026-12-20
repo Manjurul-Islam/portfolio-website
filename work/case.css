@@ -207,10 +207,10 @@
 .cs-learn>div{padding:22px;border-top:1px solid var(--ink)}
 .cs-learn b{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em;margin-bottom:10px}
 .cs-learn p{font-size:15px}
-.cs-next{margin-top:clamp(32px,4vw,48px);display:flex;gap:24px;align-items:flex-start;padding:22px;border-radius:18px;border:1px dashed var(--ink-3)}
-.cs-next>span{flex:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;border-radius:99px;background:var(--ink);color:var(--bg)}
-.cs-next ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px}
-.cs-next li{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--line)}
+.cs-next{margin-top:clamp(32px,4vw,48px);display:flex;gap:16px 20px;align-items:flex-start;padding:20px 22px;border-radius:18px;border:1px dashed var(--dg-line)}
+.cs-next>span{flex:none;display:inline-flex;align-items:center;height:32px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:0 12px;border-radius:99px;background:var(--dg-head);border:1px solid var(--dg-head-line);color:var(--ink)}
+.cs-next ul{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cs-next li{display:inline-flex;align-items:center;height:32px;font-size:14px;line-height:1;padding:0 14px;border-radius:99px;border:1px solid var(--dg-border);background:var(--dg-node)}
 
 /* end cta */
 .cs-end{padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(100px,12vw,160px);text-align:center;border-top:1px solid var(--line)}
@@ -390,6 +390,12 @@
 }
 @media (max-width:600px){
   .cs-pains,.cs-methods,.cs-flow ol,.cs-ia__cols{grid-template-columns:1fr}
-  .cs-next{flex-direction:column}
+  .cs-next{flex-direction:column;gap:14px}
   .cs-kpi b{font-size:44px}
 }
+
+/* back link above the title */
+.cs-backlink{display:inline-flex;align-items:center;gap:8px;margin-bottom:clamp(18px,2vw,28px);font-size:15px;font-weight:500;color:var(--ink-2);transition:color .3s}
+.cs-backlink svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ease)}
+.cs-backlink:hover{color:var(--ink)}
+.cs-backlink:hover svg{transform:translateX(-4px)}
