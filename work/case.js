@@ -17,8 +17,29 @@
     } else swap();
   };
   sync();
-  btn.addEventListener('click', () => { const n = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', n); } catch (_) {} apply(n); });
-  addEventListener('keydown', e => { if (e.key.toLowerCase() === 't' && !e.metaKey && !e.ctrlKey && !e.altKey) btn.click(); });
+  btn.addEventListener('click', e => { e.stopPropagation(); const n = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', n); } catch (_) {} apply(n); });
+  addEventListener('keydown', e => { if (e.key.toLowerCase() === 't' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input,textarea,select,[contenteditable]')) btn.click(); });
+
+  /* menu (same behaviour as the home page) */
+  const nav = $('.nav'), toggle = $('.nav__toggle'), panel = $('.nav__panel');
+  if (nav && toggle && panel) {
+    const setNav = open => {
+      panel.style.setProperty('--panel-h', panel.scrollHeight + 'px');
+      nav.dataset.open = open; toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    toggle.addEventListener('click', () => setNav(nav.dataset.open !== 'true'));
+    $$('a', panel).forEach(a => a.addEventListener('click', () => setNav(false)));
+    document.addEventListener('click', e => { if (!nav.contains(e.target)) setNav(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+    let lastY = scrollY;
+    nav.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1), border-radius .5s';
+    addEventListener('scroll', () => {
+      const y = scrollY, down = y > lastY && y > 300;
+      if (nav.dataset.open !== 'true') nav.style.transform = `translateX(-50%) translateY(${down ? -90 : 0}px)`;
+      lastY = y;
+    }, { passive: true });
+  }
 
   /* reveal + count-up */
   const count = el => {
