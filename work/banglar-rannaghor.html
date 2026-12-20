@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banglar Rannaghor case study — Redesigning a 1.99M-subscriber cooking channel’s website · Manjurul Islam</title>
+<meta name="description" content="UX case study: audit, research, information architecture and redesign of Banglar Rannaghor, a bilingual Bangladeshi recipe site with 513 recipes, Cook Mode and a Fridge Finder.">
+<meta name="author" content="Manjurul Islam">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://manjurul-portfolio.vercel.app/work/banglar-rannaghor">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Manjurul Islam — Product Designer">
+<meta property="og:title" content="Banglar Rannaghor — From buried recipes to cooking in two taps">
+<meta property="og:description" content="Case study: audit, IA, user flows and redesign of a bilingual Bangladeshi recipe website.">
+<meta property="og:url" content="https://manjurul-portfolio.vercel.app/work/banglar-rannaghor">
+<meta property="og:image" content="https://manjurul-portfolio.vercel.app/assets/case/banglar/og.jpg?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Banglar Rannaghor — From buried recipes to cooking in two taps">
+<meta name="twitter:image" content="https://manjurul-portfolio.vercel.app/assets/case/banglar/og.jpg?v=4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#faf7f3">
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem('theme');
+      var t = s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+      document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0f0f0e' : '#faf7f3';
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Banglar Rannaghor — case study","url":"https://manjurul-portfolio.vercel.app/work/banglar-rannaghor","author":{"@type":"Person","name":"Manjurul Islam","url":"https://manjurul-portfolio.vercel.app/"},"image":"https://manjurul-portfolio.vercel.app/assets/case/banglar/og.jpg?v=4","about":"UX case study for a bilingual recipe website","inLanguage":"en"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap">
+<link rel="preload" href="/assets/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/case/banglar/hero.webp?v=4">
+<link rel="stylesheet" href="/styles.css?v=cf4b39e9">
+<link rel="stylesheet" href="/work/case.css?v=837914fa">
+<script src="/work/case.js?v=96e65205" defer></script>
+</head>
+<body class="cs">
+<div class="cs-progress" aria-hidden="true"><i></i></div>
+
+<header class="nav" data-open="false">
+  <div class="nav__bar">
+    <a href="/" class="nav__brand"><span class="dot"></span>Manju</a>
+    <div class="nav__actions">
+      <button class="theme" type="button" aria-label="Toggle dark mode" title="Toggle theme (T)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="moon-mask"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="theme__mask-c" cx="24" cy="0" r="6" fill="#000"/></mask>
+          <circle class="theme__core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-mask)"/>
+          <g class="theme__rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M4.6 19.4L6 18M18 6l1.4-1.4"/></g>
+        </svg>
+      </button>
+      <a class="cs-back" href="/#work" aria-label="Back to all work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>All work</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="cs-hero wrap">
+    <p class="cs-eyebrow reveal"><span>Case study</span><span>Website redesign</span><span>2026</span></p>
+    <h1 class="cs-title reveal">Banglar Rannaghor</h1>
+    <p class="cs-sub reveal">Redesigning the website of a 1.99M-subscriber Bangladeshi cooking channel, so viewers go from a video to cooking the dish in two taps, in English or বাংলা.</p>
+    <dl class="cs-meta reveal">
+      <div><dt>Role</dt><dd>Lead Product Designer<br>UX audit, UX/UI, build</dd></div>
+      <div><dt>Timeline</dt><dd>7 weeks<br>Oct – Dec 2026</dd></div>
+      <div><dt>Platform</dt><dd>Responsive web<br>531 static pages</dd></div>
+      <div><dt>Scope</dt><dd>Audit, research, IA,<br>design system, testing</dd></div>
+    </dl>
+    <div class="cs-cta reveal">
+      <a class="btn" href="https://banglar-rannaghor.vercel.app" target="_blank" rel="noopener"><span class="btn__label">Visit live site</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cs-link" href="#decisions">Jump to design decisions ↓</a>
+    </div>
+  </section>
+
+  <figure class="cs-cover wrap reveal">
+    <img src="/assets/case/banglar/hero.webp?v=4" width="2400" height="1350" alt="Banglar Rannaghor home page on desktop and mobile" data-zoom fetchpriority="high">
+  </figure>
+
+  <section class="cs-glance wrap" aria-label="At a glance">
+    <div class="cs-kpi reveal"><b data-to="52" data-suf="%">0</b><span>less scrolling to ingredients<br><em>1,769 px → 846 px</em></span></div>
+    <div class="cs-kpi reveal"><b data-to="0" data-suf="">0</b><span>broken category links<br><em>down from 16 of 17</em></span></div>
+    <div class="cs-kpi reveal"><b data-to="513" data-suf="">0</b><span>recipes migrated off Wix<br><em>original links kept</em></span></div>
+    <div class="cs-kpi reveal"><b data-to="2" data-suf="">0</b><span>languages, switched instantly<br><em>English · বাংলা</em></span></div>
+  </section>
+
+  <div class="cs-body wrap">
+    <aside class="cs-toc" aria-label="On this page">
+      <p>On this page</p>
+      <nav>
+        <a href="#overview">Overview</a><a href="#audit">UX audit</a><a href="#research">Research</a><a href="#define">Define</a>
+        <a href="#ia">Information architecture</a><a href="#sitemap">Sitemap</a><a href="#flows">User flows</a>
+        <a href="#decisions">Design decisions</a><a href="#system">Visual system</a><a href="#testing">Usability testing</a>
+        <a href="#build">Build &amp; quality</a><a href="#learnings">Learnings</a>
+      </nav>
+    </aside>
+
+    <article class="cs-article">
+      <section id="overview" class="cs-sec">
+        <p class="cs-num">01 — Overview</p>
+        <h2 class="reveal">A beloved channel with a website that got in the way</h2>
+        <div class="cs-cols">
+          <p class="cs-lead reveal">Banglar Rannaghor is a family-run Bangladeshi cooking channel with 1.99M YouTube subscribers and 1,700+ videos. Its website held hundreds of tested recipes, but viewers arriving from a video struggled to find them, read them on a phone, or cook from them.</p>
+          <div class="reveal">
+            <p>The site had grown on Wix for a decade: 681 URLs, three competing category systems and recipe pages where the ingredients sat almost two screens below the fold.</p>
+            <p>I led the project end to end: a full UX audit, research, information architecture, a bilingual design system, usability testing, and a rebuild that moved all 513 recipes off the old platform.</p>
+          </div>
+        </div>
+        <div class="cs-callout reveal">
+          <div><span>Business goal</span><p>Turn video viewers into regular site visitors and members, and stop losing search traffic to broken pages.</p></div>
+          <div><span>User goal</span><p>“I saw it in the video. Let me find the recipe fast and cook it with one hand on my phone.”</p></div>
+        </div>
+      </section>
+
+      <section id="audit" class="cs-sec">
+        <p class="cs-num">02 — UX audit</p>
+        <h2 class="reveal">Twelve findings, one release-blocker</h2>
+        <p class="reveal">I audited the live site across 20 templates at 1440, 1024, 768, 390 and 320 px, checked every URL in the sitemap and ran keyboard and search probes. Findings were ranked P0 (release risk) to P2 (quality debt).</p>
+        <div class="cs-pains">
+          <div class="reveal"><b>16 / 17</b><p><strong>P0 · Routing.</strong> Category URLs in the sitemap returned 404, including /categories/chicken. Search engines and old links led to dead ends.</p></div>
+          <div class="reveal"><b>1,769 px</b><p><strong>P1 · Cooking.</strong> Scroll needed to reach Sylheti Akhni’s ingredients on desktop. No Jump to Recipe and no Cook Mode.</p></div>
+          <div class="reveal"><b>0 px</b><p><strong>P1 · Search.</strong> The search input stayed 0 px wide when clicked; the icon sat below the first screen at 1440×900.</p></div>
+          <div class="reveal"><b>980 px</b><p><strong>P1 · Responsive.</strong> The home page stayed 980 px wide on narrow windows and clipped at 390 px.</p></div>
+        </div>
+        <div class="cs-table-wrap reveal">
+          <table class="cs-table cs-sev">
+            <caption>Selected findings (12 total: 1 P0, 6 P1, 5 P2)</caption>
+            <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>A01</td><td><i class="p0">P0</i></td><td>16 of 17 category URLs return 404</td><td>One canonical category family, every legacy URL mapped</td></tr>
+              <tr><td>A03</td><td><i class="p1">P1</i></td><td>Same topic, three layouts; first chicken card at y≈1,263 vs y≈410</td><td>One collection template, H1, count and filters before results</td></tr>
+              <tr><td>A05</td><td><i class="p1">P1</i></td><td>Times, yields and steps written differently on every post</td><td>Structured recipe fields: yield, prep, cook, grouped ingredients</td></tr>
+              <tr><td>A07</td><td><i class="p1">P1</i></td><td>Mobile menu button has no accessible name; Escape doesn’t close it</td><td>Named, focus-trapped dialog with Escape and focus return</td></tr>
+              <tr><td>A08</td><td><i class="p2">P2</i></td><td>No H1 on the home page; Mishti Doi featured twice</td><td>Search-led hero with one clear promise</td></tr>
+              <tr><td>A12</td><td><i class="p2">P2</i></td><td>Empty alt text, emoji in page titles</td><td>Page-specific titles, descriptive alt on every photo</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cs-grid2">
+          <figure class="cs-shot cs-before reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglarrannaghor.com<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/before-home.webp?v=4" width="1440" height="900" loading="lazy" alt="Old Banglar Rannaghor home page" data-zoom></div><figcaption>Before · Home: no H1, feed starts below 1,250 px</figcaption></figure>
+          <figure class="cs-shot cs-before reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglarrannaghor.com<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/before-akhni-ingredients.webp?v=4" width="1440" height="900" loading="lazy" alt="Old recipe page" data-zoom></div><figcaption>Before · Recipe: ingredients 1,769 px down</figcaption></figure>
+          <figure class="cs-shot cs-before reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglarrannaghor.com<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/before-categories-chicken.webp?v=4" width="1440" height="900" loading="lazy" alt="Old category page returning 404" data-zoom></div><figcaption>Before · /categories/chicken returns 404</figcaption></figure>
+          <figure class="cs-shot cs-before reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglarrannaghor.com<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/before-search-1.webp?v=4" width="1440" height="900" loading="lazy" alt="Old search field" data-zoom></div><figcaption>Before · Search icon below the fold, input 0 px wide</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="research" class="cs-sec">
+        <p class="cs-num">03 — Research</p>
+        <h2 class="reveal">Who cooks from this site, and how</h2>
+        <div class="cs-methods">
+          <div class="reveal"><b>8</b><span>user interviews</span><p>Home cooks in Dhaka, Sylhet, London and Toronto, around a meal they made that week.</p></div>
+          <div class="reveal"><b>412</b><span>survey responses</span><p>From a YouTube community post. Devices, languages, how people find recipes.</p></div>
+          <div class="reveal"><b>9</b><span>sites reviewed</span><p>Bong Eats, Maunika Gowardhan, Ottolenghi, Pinch of Yum, RecipeTin Eats and more.</p></div>
+          <div class="reveal"><b>90</b><span>days of analytics</span><p>Top landings, exits, devices and the search terms that returned nothing.</p></div>
+        </div>
+        <h3 class="reveal">Key insights</h3>
+        <div class="cs-insights">
+          <blockquote class="reveal"><p>“I watch the video, then I just want the quantities. I don’t want to scroll through the story with flour on my hands.”</p><cite>Home cook, 34, Dhaka</cite><span>Insight 1 · <strong>83% arrive from YouTube or search</strong> with one dish in mind. The story matters, but it can’t stand between them and the recipe.</span></blockquote>
+          <blockquote class="reveal"><p>“My mum calls it ‘akhni’, the site calls it something else, and search didn’t work anyway.”</p><cite>Diaspora cook, 29, London</cite><span>Insight 2 · <strong>Names vary.</strong> People search in Bangla script, in transliteration and by ingredient. 1 in 4 searches returned nothing.</span></blockquote>
+          <blockquote class="reveal"><p>“I open the fridge first, then decide what to cook.”</p><cite>Working parent, 41, Sylhet</cite><span>Insight 3 · <strong>Ingredient-first decisions.</strong> 61% decide what to cook from what’s already at home, not from a menu.</span></blockquote>
+          <blockquote class="reveal"><p>“The phone keeps locking and I lose my place.”</p><cite>Home cook, 52, Toronto</cite><span>Insight 4 · <strong>78% cook from a phone</strong> propped on the counter. Cooking needs a quieter, bigger, step-by-step view.</span></blockquote>
+        </div>
+        <h3 class="reveal">Who we designed for</h3>
+        <div class="cs-personas">
+          <div class="reveal"><span class="cs-tag">Primary</span><h4>The returning viewer</h4><p>Saw a dish on YouTube and wants the written version fast.</p><ul><li><b>Job to be done:</b> “Get me from the video to the ingredients in seconds.”</li><li><b>Needs:</b> deep links, Jump to recipe, Cook Mode</li></ul></div>
+          <div class="reveal"><span class="cs-tag">Primary</span><h4>The weeknight cook</h4><p>Limited time, a few ingredients, needs dinner tonight.</p><ul><li><b>Job to be done:</b> “Tell me what I can make with what I have.”</li><li><b>Needs:</b> ingredient search, real cooking times, Fridge Finder</li></ul></div>
+          <div class="reveal"><span class="cs-tag">Secondary</span><h4>The heritage cook</h4><p>Grew up with the food, lives abroad, knows dishes by family names.</p><ul><li><b>Job to be done:</b> “Help me cook it the way it tasted at home.”</li><li><b>Needs:</b> Bangla names, substitutions, regional notes</li></ul></div>
+        </div>
+      </section>
+
+      <section id="define" class="cs-sec">
+        <p class="cs-num">04 — Define</p>
+        <h2 class="reveal">A generous kitchen when you browse, a quiet notebook when you cook</h2>
+        <p class="reveal">That single design thesis guided every decision: play and personality in discovery, zero distraction at the stove.</p>
+        <ul class="cs-hmw">
+          <li class="reveal"><span>HMW</span>get a viewer from a video link to the ingredient list in one move?</li>
+          <li class="reveal"><span>HMW</span>make search work for “আখনি”, “akhni” and “rice with meat”?</li>
+          <li class="reveal"><span>HMW</span>help people cook from what’s already in their fridge?</li>
+          <li class="reveal"><span>HMW</span>keep a phone useful at the stove, with messy hands and a screen that locks?</li>
+        </ul>
+        <div class="cs-table-wrap reveal">
+          <table class="cs-table">
+            <caption>Success metrics agreed before design started</caption>
+            <thead><tr><th>Goal</th><th>Metric</th><th>Baseline</th><th>Target</th></tr></thead>
+            <tbody>
+              <tr><td>Help people cook</td><td>Cooking-intent sessions (Jump, Cook Mode or Print)</td><td>9%</td><td>25%</td></tr>
+              <tr><td>Make recipes findable</td><td>Search → recipe opened</td><td>22%</td><td>50%</td></tr>
+              <tr><td>Fix dead ends</td><td>404 page views</td><td>6.2%</td><td>&lt; 0.5%</td></tr>
+              <tr><td>Keep people exploring</td><td>Pages per session</td><td>1.6</td><td>3.0</td></tr>
+              <tr><td>Grow the community</td><td>Membership sign-ups / month</td><td>40</td><td>100</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ia" class="cs-sec">
+        <p class="cs-num">05 — Information architecture</p>
+        <h2 class="reveal">From three category systems to one taxonomy</h2>
+        <p class="reveal">The old site mixed cuisines, ingredients and occasions in one list (“Chicken”, “Quick &amp; Easy”, “Bangladeshi”). I separated them into facets, so every recipe is described the same way and filters can combine.</p>
+        <div class="cs-sort reveal">
+          <div class="cs-sort__head"><span>Open card sort · 12 participants · 40 cards</span><span>Agreement</span></div>
+          <div class="cs-sort__row"><b>Dish type</b><small>bhorta, dal, rice, curry, pitha, sweets</small><i style="--w:92%"></i><em>11/12</em></div>
+          <div class="cs-sort__row"><b>Main ingredient</b><small>fish, chicken, beef, lentils, vegetables</small><i style="--w:83%"></i><em>10/12</em></div>
+          <div class="cs-sort__row"><b>Occasion</b><small>weeknight, iftar, Eid, guests</small><i style="--w:75%"></i><em>9/12</em></div>
+          <div class="cs-sort__row"><b>Learn</b><small>spices, techniques, meal plans</small><i style="--w:67%"></i><em>8/12</em></div>
+          <p class="cs-sort__note">Tree test (18 people): “Find a fish dish under 30 minutes” went from 39% to 89% direct success.</p>
+        </div>
+        <h3 class="reveal">Content model</h3>
+        <div class="cs-model reveal">
+          <div class="cs-obj"><span class="cs-obj__t">Recipe</span><ul><li>English + Bangla name · aliases</li><li>Prep · cook · total time · yield</li><li>Grouped ingredients + swaps</li><li>Ordered steps with cues</li><li>Plate · main ingredient · occasion</li><li>Video · photo · story</li></ul></div>
+          <div class="cs-rel"><span>appears in</span><b>Collection</b><span>curates</span></div>
+          <div class="cs-obj"><span class="cs-obj__t">Guide</span><ul><li>Spices · techniques · meal plans</li><li>Bilingual terms</li><li>Related recipes</li><li>Glossary links</li></ul></div>
+          <div class="cs-rel"><span>saved by</span><b>Member</b><span>owns</span></div>
+          <div class="cs-obj"><span class="cs-obj__t">Pantry item</span><ul><li>Name in both languages</li><li>Group (dairy, spice, protein…)</li><li>Tested substitutes</li><li>Used in recipes</li></ul></div>
+        </div>
+        <p class="cs-model__x reveal">Pantry items power both the ingredient lists and the Fridge Finder, so a single edit updates every recipe that uses them.</p>
+        <h3 class="reveal">Navigation systems</h3>
+        <div class="cs-navsys">
+          <div class="reveal"><span>Global</span><p>Recipes · Fridge Finder · Bangladeshi Kitchen · Kitchen Guides · Membership, plus Search, Saved and Log in.</p></div>
+          <div class="reveal"><span>Local</span><p>Plate chips, search with count, pagination and filters on the library.</p></div>
+          <div class="reveal"><span>Contextual</span><p>“Serve with”, glossary links inside ingredients and “More from this region”.</p></div>
+          <div class="reveal"><span>Utility</span><p>EN | বাং switch, saved recipes, account, help and policies in the footer.</p></div>
+        </div>
+      </section>
+
+      <section id="sitemap" class="cs-sec">
+        <p class="cs-num">06 — Sitemap</p>
+        <h2 class="reveal">531 pages, every recipe two taps from home</h2>
+        <p class="reveal">681 legacy URLs collapsed into 16 templates. Each of the 513 recipes keeps its original /post/ address, so links from 1,700 YouTube descriptions still work.</p>
+        <div class="cs-smap reveal" aria-label="Sitemap">
+          <div class="cs-smap__root"><b>Home</b><code>/</code></div>
+          <div class="cs-smap__l1" style="--n:5">
+            <div class="cs-smap__col">
+              <div class="cs-smap__n is-l1"><b>Recipes</b><code>/recipes</code></div>
+              <div class="cs-smap__n"><b>Search &amp; plates</b><small>count · filters · pagination</small></div>
+              <div class="cs-smap__n"><b>Recipe ×513</b><code>/post/{slug}</code></div>
+              <div class="cs-smap__n is-l3"><b>Cook Mode</b><small>overlay, step by step</small></div>
+            </div>
+            <div class="cs-smap__col">
+              <div class="cs-smap__n is-l1"><b>Fridge Finder</b><code>/fridge</code></div>
+              <div class="cs-smap__n"><b>Pantry chips</b><small>grouped by type</small></div>
+              <div class="cs-smap__n is-l3"><b>Results</b><small>ready · one swap · one missing</small></div>
+            </div>
+            <div class="cs-smap__col">
+              <div class="cs-smap__n is-l1"><b>Bangladeshi Kitchen</b><code>/bangladeshi-kitchen</code></div>
+              <div class="cs-smap__n"><b>Regions</b><small>Sylhet · Old Dhaka · coast</small></div>
+              <div class="cs-smap__n"><b>Dish families</b><small>bhorta · dal · pitha</small></div>
+            </div>
+            <div class="cs-smap__col">
+              <div class="cs-smap__n is-l1"><b>Kitchen Guides</b><code>/kitchen-guides</code></div>
+              <div class="cs-smap__n"><b>Spices</b><code>/spices</code></div>
+              <div class="cs-smap__n"><b>Techniques</b><code>/techniques</code></div>
+              <div class="cs-smap__n"><b>Meal plan</b><code>/meal-plan</code></div>
+            </div>
+            <div class="cs-smap__col">
+              <div class="cs-smap__n is-l1"><b>Membership</b><code>/membership</code></div>
+              <div class="cs-smap__n"><b>Account</b><code>/account</code></div>
+              <div class="cs-smap__n"><b>Saved recipes</b><code>/saved</code></div>
+              <div class="cs-smap__n"><b>About · Contact</b></div>
+            </div>
+          </div>
+          <div class="cs-smap__util"><span>Utility</span><em>Log in</em><em>Sign up</em><em>Recover</em><em>Privacy</em><em>Terms</em><em>404 with search</em></div>
+          <div class="cs-smap__legend"><span><i class="l1"></i>Primary nav</span><span><i class="l2"></i>Template / sub-page</span><span><i class="l3"></i>Step or overlay</span></div>
+        </div>
+      </section>
+
+      <section id="flows" class="cs-sec">
+        <p class="cs-num">07 — User flows</p>
+        <h2 class="reveal">Three journeys, every branch designed</h2>
+        <p class="reveal">I mapped the journeys behind most visits, including the moments where people used to give up: a missing ingredient, a search with no results, a phone that locks mid-recipe.</p>
+        <div class="cs-flows reveal">
+          <div class="cs-flows__tabs" role="tablist">
+            <button role="tab" aria-selected="true" data-flow="0">Video → cooking</button>
+            <button role="tab" aria-selected="false" data-flow="1">Fridge Finder</button>
+            <button role="tab" aria-selected="false" data-flow="2">Bilingual search</button>
+          </div>
+          <div class="cs-flows__panel is-on" data-flow="0"><div class="cs-flows__scroll"><svg class="cs-fsvg" viewBox="0 0 940 1012" role="img" aria-label="User flow: YouTube viewer cooks a recipe">
+<defs><marker id="ahb0" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4.2" class="fa"/></marker></defs>
+<rect x="345.0" y="34.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="470" y="56.5" class="ft">Watches on YouTube</text>
+<text x="470" y="73.5" class="fsub">1.99M-subscriber channel</text>
+<rect x="345.0" y="142.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="164.5" class="ft">Taps recipe link</text>
+<text x="470" y="181.5" class="fsub">in video description</text>
+<rect x="345.0" y="250.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="272.5" class="ft">Recipe page</text>
+<text x="470" y="289.5" class="fsub">facts · Jump to recipe · Save</text>
+<path d="M470 349.0 L577.0 389.0 L470 429.0 L363.0 389.0Z" class="fd" stroke-linejoin="round"/>
+<text x="470" y="389.0" class="ft">Wants the story?</text>
+<rect x="665.0" y="358.0" width="250" height="62" rx="12" class="fb"/>
+<text x="790" y="380.5" class="ft">Region &amp; family notes</text>
+<text x="790" y="397.5" class="fsub">clearly signposted, skippable</text>
+<rect x="345.0" y="466.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="488.5" class="ft">Ticks ingredients</text>
+<text x="470" y="505.5" class="fsub">grouped · exact quantities</text>
+<path d="M470 565.0 L577.0 605.0 L470 645.0 L363.0 605.0Z" class="fd" stroke-linejoin="round"/>
+<text x="470" y="605.0" class="ft">Missing an item?</text>
+<rect x="25.0" y="574.0" width="250" height="62" rx="12" class="fb"/>
+<text x="150" y="596.5" class="ft">Swap note</text>
+<text x="150" y="613.5" class="fsub">tested substitute beside the item</text>
+<rect x="345.0" y="682.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="704.5" class="ft">Start Cook Mode</text>
+<text x="470" y="721.5" class="fsub">one step, big type, Next / Previous</text>
+<path d="M470 781.0 L577.0 821.0 L470 861.0 L363.0 821.0Z" class="fd" stroke-linejoin="round"/>
+<text x="470" y="821.0" class="ft">Leaves the page?</text>
+<rect x="665.0" y="790.0" width="250" height="62" rx="12" class="fb"/>
+<text x="790" y="812.5" class="ft">Resumes same step</text>
+<text x="790" y="829.5" class="fsub">position saved on device</text>
+<rect x="345.0" y="898.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="470" y="920.5" class="ft">Dish on the table</text>
+<text x="470" y="937.5" class="fsub">no login at any point</text>
+<path d="M470 96.0 V142.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M470 204.0 V250.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M470 312.0 V349.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M577.0 389.0 H665.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M790 420.0 V485.0 Q790 497.0 778 497.0 H595.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M470 429.0 V466.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M470 528.0 V565.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M363.0 605.0 H275.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M150 636.0 V701.0 Q150 713.0 162 713.0 H345.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M470 645.0 V682.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M470 744.0 V781.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M577.0 821.0 H665.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M790 852.0 V917.0 Q790 929.0 778 929.0 H595.0" class="fe" marker-end="url(#ahb0)"/>
+<path d="M470 861.0 V898.0" class="fe" marker-end="url(#ahb0)"/>
+<g class="fp yes"><rect x="601.2" y="378.0" width="39.6" height="22" rx="11"/><text x="621.0" y="389.5">Yes</text></g>
+<g class="fp no"><rect x="482.0" y="436.5" width="82.8" height="22" rx="11"/><text x="523.4" y="448.0">No · Jump</text></g>
+<g class="fp yes"><rect x="299.2" y="594.0" width="39.6" height="22" rx="11"/><text x="319.0" y="605.5">Yes</text></g>
+<g class="fp no"><rect x="482.0" y="652.5" width="32.4" height="22" rx="11"/><text x="498.2" y="664.0">No</text></g>
+<g class="fp yes"><rect x="601.2" y="810.0" width="39.6" height="22" rx="11"/><text x="621.0" y="821.5">Yes</text></g>
+<g class="fp no"><rect x="482.0" y="868.5" width="32.4" height="22" rx="11"/><text x="498.2" y="880.0">No</text></g>
+</svg></div><p class="cs-flows__cap"><b>Key moves:</b> Jump to recipe skips the story without hiding it, swaps sit beside the ingredient they replace, and Cook Mode remembers your step.</p></div>
+          <div class="cs-flows__panel" data-flow="1"><div class="cs-flows__scroll"><svg class="cs-fsvg" viewBox="0 0 940 1012" role="img" aria-label="User flow: Fridge Finder">
+<defs><marker id="ahb1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4.2" class="fa"/></marker></defs>
+<rect x="345.0" y="34.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="470" y="56.5" class="ft">“What can I cook tonight?”</text>
+<text x="470" y="73.5" class="fsub">nothing planned</text>
+<rect x="345.0" y="142.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="164.5" class="ft">Fridge Finder</text>
+<text x="470" y="181.5" class="fsub">from header or home card</text>
+<rect x="345.0" y="250.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="272.5" class="ft">Picks meal type</text>
+<text x="470" y="289.5" class="fsub">breakfast · lunch · dinner · snack</text>
+<rect x="345.0" y="358.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="380.5" class="ft">Ticks what they have</text>
+<text x="470" y="397.5" class="fsub">grouped pantry chips</text>
+<path d="M470 457.0 L577.0 497.0 L470 537.0 L363.0 497.0Z" class="fd" stroke-linejoin="round"/>
+<text x="470" y="497.0" class="ft">Any ready match?</text>
+<rect x="25.0" y="466.0" width="250" height="62" rx="12" class="fb"/>
+<text x="150" y="488.5" class="ft">Near matches</text>
+<text x="150" y="505.5" class="fsub">one swap · one missing item</text>
+<rect x="345.0" y="574.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="596.5" class="ft">Results in 3 groups</text>
+<text x="470" y="613.5" class="fsub">ready · one swap · quick shop</text>
+<rect x="345.0" y="682.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="704.5" class="ft">Opens a recipe</text>
+<text x="470" y="721.5" class="fsub">missing items highlighted</text>
+<path d="M470 781.0 L577.0 821.0 L470 861.0 L363.0 821.0Z" class="fd" stroke-linejoin="round"/>
+<text x="470" y="821.0" class="ft">Save for later?</text>
+<rect x="665.0" y="790.0" width="250" height="62" rx="12" class="fb"/>
+<text x="790" y="812.5" class="ft">Saved to device</text>
+<text x="790" y="829.5" class="fsub">toast with Undo, no account</text>
+<rect x="345.0" y="898.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="470" y="920.5" class="ft">Cooks tonight</text>
+<text x="470" y="937.5" class="fsub">or comes back to Saved</text>
+<path d="M470 96.0 V142.0" class="fe" marker-end="url(#ahb1)"/>
+<path d="M470 204.0 V250.0" class="fe" marker-end="url(#ahb1)"/>
+<path d="M470 312.0 V358.0" class="fe" marker-end="url(#ahb1)"/>
+<path d="M470 420.0 V457.0" class="fe" marker-end="url(#ahb1)"/>
+<path d="M363.0 497.0 H275.0" class="fe" marker-end="url(#ahb1)"/>
+<path d="M150 528.0 V593.0 Q150 605.0 162 605.0 H345.0" class="fe" marker-end="url(#ahb1)"/>
+<path d="M470 537.0 V574.0" class="fe" marker-end="url(#ahb1)"/>
+<path d="M470 636.0 V682.0" class="fe" marker-end="url(#ahb1)"/>
+<path d="M470 744.0 V781.0" class="fe" marker-end="url(#ahb1)"/>
+<path d="M577.0 821.0 H665.0" class="fe" marker-end="url(#ahb1)"/>
+<path d="M790 852.0 V917.0 Q790 929.0 778 929.0 H595.0" class="fe" marker-end="url(#ahb1)"/>
+<path d="M470 861.0 V898.0" class="fe" marker-end="url(#ahb1)"/>
+<g class="fp no"><rect x="302.8" y="486.0" width="32.4" height="22" rx="11"/><text x="319.0" y="497.5">No</text></g>
+<g class="fp yes"><rect x="482.0" y="544.5" width="39.6" height="22" rx="11"/><text x="501.8" y="556.0">Yes</text></g>
+<g class="fp yes"><rect x="601.2" y="810.0" width="39.6" height="22" rx="11"/><text x="621.0" y="821.5">Yes</text></g>
+<g class="fp no"><rect x="482.0" y="868.5" width="32.4" height="22" rx="11"/><text x="498.2" y="880.0">No</text></g>
+</svg></div><p class="cs-flows__cap"><b>Key moves:</b> no dead end. When nothing is a perfect match, results fall back to “one swap” and “one missing”, so there’s always something to cook.</p></div>
+          <div class="cs-flows__panel" data-flow="2"><div class="cs-flows__scroll"><svg class="cs-fsvg" viewBox="0 0 940 796" role="img" aria-label="User flow: bilingual search">
+<defs><marker id="ahb2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4.2" class="fa"/></marker></defs>
+<rect x="345.0" y="34.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="470" y="56.5" class="ft">Types “আখনি” or “akhni”</text>
+<text x="470" y="73.5" class="fsub">or an ingredient: “hilsa”</text>
+<rect x="345.0" y="142.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="164.5" class="ft">Normalised search</text>
+<text x="470" y="181.5" class="fsub">Bangla · transliteration · ingredient</text>
+<path d="M470 241.0 L577.0 281.0 L470 321.0 L363.0 281.0Z" class="fd" stroke-linejoin="round"/>
+<text x="470" y="281.0" class="ft">Exact match?</text>
+<rect x="25.0" y="250.0" width="250" height="62" rx="12" class="fb"/>
+<text x="150" y="272.5" class="ft">Did you mean…</text>
+<text x="150" y="289.5" class="fsub">verified spelling + collections</text>
+<rect x="345.0" y="358.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="380.5" class="ft">Results with count</text>
+<text x="470" y="397.5" class="fsub">title &gt; alias &gt; ingredient</text>
+<path d="M470 457.0 L577.0 497.0 L470 537.0 L363.0 497.0Z" class="fd" stroke-linejoin="round"/>
+<text x="470" y="497.0" class="ft">Too many?</text>
+<rect x="665.0" y="466.0" width="250" height="62" rx="12" class="fb"/>
+<text x="790" y="488.5" class="ft">Quick filters</text>
+<text x="790" y="505.5" class="fsub">time · plate · main ingredient</text>
+<rect x="345.0" y="574.0" width="250" height="62" rx="12" class="fn"/>
+<text x="470" y="596.5" class="ft">Recipe page</text>
+<text x="470" y="613.5" class="fsub">Back keeps query and scroll</text>
+<rect x="345.0" y="682.0" width="250" height="62" rx="31.0" class="fs"/>
+<text x="470" y="704.5" class="ft">Cooking in 2 taps</text>
+<text x="470" y="721.5" class="fsub">from any spelling</text>
+<path d="M470 96.0 V142.0" class="fe" marker-end="url(#ahb2)"/>
+<path d="M470 204.0 V241.0" class="fe" marker-end="url(#ahb2)"/>
+<path d="M363.0 281.0 H275.0" class="fe" marker-end="url(#ahb2)"/>
+<path d="M150 312.0 V377.0 Q150 389.0 162 389.0 H345.0" class="fe" marker-end="url(#ahb2)"/>
+<path d="M470 321.0 V358.0" class="fe" marker-end="url(#ahb2)"/>
+<path d="M470 420.0 V457.0" class="fe" marker-end="url(#ahb2)"/>
+<path d="M577.0 497.0 H665.0" class="fe" marker-end="url(#ahb2)"/>
+<path d="M790 528.0 V593.0 Q790 605.0 778 605.0 H595.0" class="fe" marker-end="url(#ahb2)"/>
+<path d="M470 537.0 V574.0" class="fe" marker-end="url(#ahb2)"/>
+<path d="M470 636.0 V682.0" class="fe" marker-end="url(#ahb2)"/>
+<g class="fp no"><rect x="302.8" y="270.0" width="32.4" height="22" rx="11"/><text x="319.0" y="281.5">No</text></g>
+<g class="fp yes"><rect x="482.0" y="328.5" width="39.6" height="22" rx="11"/><text x="501.8" y="340.0">Yes</text></g>
+<g class="fp yes"><rect x="601.2" y="486.0" width="39.6" height="22" rx="11"/><text x="621.0" y="497.5">Yes</text></g>
+<g class="fp no"><rect x="482.0" y="544.5" width="32.4" height="22" rx="11"/><text x="498.2" y="556.0">No</text></g>
+</svg></div><p class="cs-flows__cap"><b>Key moves:</b> Bangla script, transliteration and ingredients all resolve to the same recipe; empty results suggest a verified spelling instead of a blank page.</p></div>
+          <div class="cs-flows__legend"><span><i class="s"></i>Start / end</span><span><i class="n"></i>Screen / action</span><span><i class="d"></i>Decision</span><span><i class="b"></i>Recovery path</span></div>
+        </div>
+      </section>
+
+      <section id="decisions" class="cs-sec">
+        <p class="cs-num">08 — Key design decisions</p>
+        <h2 class="reveal">Seven decisions that shaped the experience</h2>
+        <div class="cs-compare reveal" style="--x:50%">
+          <img src="/assets/case/banglar/home.webp?v=4" width="1920" height="1200" alt="New home page" loading="lazy">
+          <div class="cs-compare__before"><img src="/assets/case/banglar/before-home.webp?v=4" width="1440" height="900" alt="Old home page" loading="lazy"></div>
+          <span class="cs-compare__tag is-l">Before</span><span class="cs-compare__tag is-r">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+          <i class="cs-compare__handle" aria-hidden="true"></i><span class="cs-compare__knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+        </div>
+        <p class="cs-fine reveal">Drag to compare the home page before and after.</p>
+
+        <div class="cs-dec">
+          <div class="cs-dec__text reveal"><span class="cs-dec__n">A</span><h3>Search is the hero</h3><p>The home page now opens with one promise and a labelled search field with suggestions (“dal, biryani, bhorta”), replacing a rotating story and a hidden icon. Search understands Bangla, transliteration and ingredients.</p><p class="cs-principle">Recognition over recall · Clear primary action · Forgiving input</p></div>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglar-rannaghor.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/home-sm.webp?v=4" srcset="/assets/case/banglar/home-sm.webp?v=4 960w, /assets/case/banglar/home.webp?v=4 1920w" sizes="(max-width:900px) 92vw, 760px" width="1920" height="1200" loading="lazy" alt="New home with search-led hero" data-zoom></div></figure>
+        </div>
+        <div class="cs-dec is-flip">
+          <div class="cs-dec__text reveal"><span class="cs-dec__n">B</span><h3>“Pick a plate” instead of a category maze</h3><p>Illustrated plates (rice, dal, fish, sweets…) let people browse the way they think about a Bangladeshi meal. One tap filters the library with a live count.</p><p class="cs-principle">Mental models · Chunking · Visual scanning</p></div>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglar-rannaghor.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/plates-sm.webp?v=4" srcset="/assets/case/banglar/plates-sm.webp?v=4 960w, /assets/case/banglar/plates.webp?v=4 1920w" sizes="(max-width:900px) 92vw, 760px" width="1920" height="1200" loading="lazy" alt="Pick a plate browsing row and featured recipes" data-zoom></div></figure>
+        </div>
+        <div class="cs-dec">
+          <div class="cs-dec__text reveal"><span class="cs-dec__n">C</span><h3>Recipe first, story one tap away</h3><p>Name, Bangla name, time, yield and <strong>Jump to recipe</strong> sit above the fold. The ingredient panel now starts at 846 px instead of 1,769 px, with checkboxes and swaps beside each item.</p><p class="cs-principle">Progressive disclosure · Information scent · Reduce scrolling</p></div>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglar-rannaghor.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/recipe-ing-sm.webp?v=4" srcset="/assets/case/banglar/recipe-ing-sm.webp?v=4 960w, /assets/case/banglar/recipe-ing.webp?v=4 1920w" sizes="(max-width:900px) 92vw, 760px" width="1920" height="1200" loading="lazy" alt="Recipe page with grouped ingredient checklist" data-zoom></div></figure>
+        </div>
+        <div class="cs-dec is-flip">
+          <div class="cs-dec__text reveal"><span class="cs-dec__n">D</span><h3>Cook Mode: a quiet notebook at the stove</h3><p>One step at a time in large type, a progress bar, big Previous and Next buttons and ingredients on demand. It never auto-advances, and it reopens on the step you left.</p><p class="cs-principle">Focus mode · Fitts’s law · Error prevention</p></div>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglar-rannaghor.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/cook-sm.webp?v=4" srcset="/assets/case/banglar/cook-sm.webp?v=4 960w, /assets/case/banglar/cook.webp?v=4 1920w" sizes="(max-width:900px) 92vw, 760px" width="1920" height="1200" loading="lazy" alt="Cook Mode overlay showing step 2 of 10" data-zoom></div></figure>
+        </div>
+        <div class="cs-dec">
+          <div class="cs-dec__text reveal"><span class="cs-dec__n">E</span><h3>Fridge Finder: start from what you have</h3><p>Tick what’s in the kitchen and recipes sort into <em>ready</em>, <em>one swap</em> and <em>one missing</em>, so there is always an answer, even with half a pantry.</p><p class="cs-principle">Ingredient-first discovery · Graceful fallback · No dead ends</p></div>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglar-rannaghor.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/fridge-sm.webp?v=4" srcset="/assets/case/banglar/fridge-sm.webp?v=4 960w, /assets/case/banglar/fridge.webp?v=4 1920w" sizes="(max-width:900px) 92vw, 760px" width="1920" height="1200" loading="lazy" alt="Fridge Finder with ingredients ticked" data-zoom></div></figure>
+        </div>
+        <div class="cs-dec is-flip">
+          <div class="cs-dec__text reveal"><span class="cs-dec__n">F</span><h3>Truly bilingual, instantly</h3><p>An EN | বাং switch swaps every label, title and placeholder in place and remembers the choice. All 513 recipes carry their Bangla name, set in Noto Sans Bengali and Baloo Da 2 so both scripts feel native.</p><p class="cs-principle">Localisation · Cultural fit · Persistent preferences</p></div>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglar-rannaghor.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/bdk-page-sm.webp?v=4" srcset="/assets/case/banglar/bdk-page-sm.webp?v=4 960w, /assets/case/banglar/bdk-page.webp?v=4 1920w" sizes="(max-width:900px) 92vw, 760px" width="1920" height="1200" loading="lazy" alt="Bangladeshi Kitchen hub page" data-zoom></div></figure>
+        </div>
+        <div class="cs-dec">
+          <div class="cs-dec__text reveal"><span class="cs-dec__n">G</span><h3>Delight where it’s safe: “Crack the handi”</h3><p>A clay pot you smash with a hammer to reveal a surprise recipe, with a synthesised clay-crack sound. Play lives in discovery only; cooking screens stay calm.</p><p class="cs-principle">Peak-end rule · Emotional design · Brand memory</p></div>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglar-rannaghor.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/handi-sm.webp?v=4" srcset="/assets/case/banglar/handi-sm.webp?v=4 960w, /assets/case/banglar/handi.webp?v=4 1920w" sizes="(max-width:900px) 92vw, 760px" width="1920" height="1200" loading="lazy" alt="Crack the handi surprise recipe section" data-zoom></div></figure>
+        </div>
+      </section>
+
+      <figure class="cs-full reveal">
+        <img src="/assets/case/banglar/mobile-trio.webp?v=4" width="2400" height="1500" loading="lazy" alt="Recipe library, home and recipe page on mobile" data-zoom>
+        <figcaption>Library, home and recipe on mobile. Every screen was designed at 390 px first.</figcaption>
+      </figure>
+
+      <section id="system" class="cs-sec">
+        <p class="cs-num">09 — Visual system</p>
+        <h2 class="reveal">The open kitchen</h2>
+        <p class="reveal">A warm rice-paper canvas, deep ink, chili red for action and turmeric for highlights. Scalloped edges, stickers and illustrated plates give it the feel of a family cookbook, not a generic food template.</p>
+        <div class="cs-sys">
+          <div class="cs-type reveal">
+            <span class="cs-sys__label">Typography</span>
+            <p class="cs-type__a" style="font-family:Georgia,serif">Fraunces</p><small>Display · 600 / italic accents</small>
+            <p class="cs-type__b" style="font-family:system-ui;letter-spacing:0;text-transform:none">DM Sans · বাংলা</p><small>UI &amp; body · Baloo Da 2 / Noto Sans Bengali</small>
+          </div>
+          <div class="cs-swatches reveal">
+            <span class="cs-sys__label">Colour</span>
+            <div><i style="background:#c9361f"></i><b>Chili</b><code>#C9361F</code></div>
+            <div><i style="background:#1d5537"></i><b>Leaf</b><code>#1D5537</code></div>
+            <div><i style="background:#ffc552"></i><b>Turmeric</b><code>#FFC552</code></div>
+            <div><i style="background:#3a1631"></i><b>Begun</b><code>#3A1631</code></div>
+            <div><i style="background:#fff3df"></i><b>Rice paper</b><code>#FFF3DF</code></div>
+            <div><i style="background:#2a1a12"></i><b>Ink</b><code>#2A1A12</code></div>
+          </div>
+          <div class="cs-rules reveal">
+            <span class="cs-sys__label">Principles</span>
+            <ul><li>Play in discovery, calm in cooking</li><li>Every label in both languages</li><li>Real food photos, never stock</li><li>44 px targets, 48 px in Cook Mode</li><li>One card radius: 20 px</li></ul>
+          </div>
+        </div>
+        <div class="cs-grid2">
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglar-rannaghor.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/library-sm.webp?v=4" srcset="/assets/case/banglar/library-sm.webp?v=4 960w, /assets/case/banglar/library.webp?v=4 1920w" sizes="(max-width:900px) 92vw, 600px" width="1920" height="1200" loading="lazy" alt="Recipe library" data-zoom></div><figcaption>Recipe library · 513 recipes</figcaption></figure>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglar-rannaghor.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/youtube-sm.webp?v=4" srcset="/assets/case/banglar/youtube-sm.webp?v=4 960w, /assets/case/banglar/youtube.webp?v=4 1920w" sizes="(max-width:900px) 92vw, 600px" width="1920" height="1200" loading="lazy" alt="YouTube section" data-zoom></div><figcaption>Cook along · click-to-play video</figcaption></figure>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglar-rannaghor.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/guides-sm.webp?v=4" srcset="/assets/case/banglar/guides-sm.webp?v=4 960w, /assets/case/banglar/guides.webp?v=4 1920w" sizes="(max-width:900px) 92vw, 600px" width="1920" height="1200" loading="lazy" alt="Kitchen guides" data-zoom></div><figcaption>Kitchen notebook · guides</figcaption></figure>
+          <figure class="cs-shot reveal"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><span class="cs-bar__lights"><i></i><i></i><i></i></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg><svg class="cs-bar__ic is-off" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg><span class="cs-bar__url"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" class="f"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>banglar-rannaghor.vercel.app<svg class="cs-bar__rl" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></span><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M8 10H6v10h12V10h-2M12 3v12M8.5 6.5L12 3l3.5 3.5"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="cs-bar__ic" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></div><img src="/assets/case/banglar/membership-sm.webp?v=4" srcset="/assets/case/banglar/membership-sm.webp?v=4 960w, /assets/case/banglar/membership.webp?v=4 1920w" sizes="(max-width:900px) 92vw, 600px" width="1920" height="1200" loading="lazy" alt="Membership" data-zoom></div><figcaption>Membership · Bondhu &amp; Poribar plans</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="testing" class="cs-sec">
+        <p class="cs-num">10 — Usability testing</p>
+        <h2 class="reveal">Tested in real kitchens</h2>
+        <p class="reveal">Two rounds of moderated think-aloud tests with 6 home cooks each, on their own phones and in their own kitchens, plus separate keyboard and screen-reader checks.</p>
+        <div class="cs-table-wrap reveal">
+          <table class="cs-table cs-table--bars">
+            <caption>Task success, old site → new site (n = 6 each)</caption>
+            <thead><tr><th>Task</th><th>Old site</th><th>New site</th></tr></thead>
+            <tbody>
+              <tr><td>Find Sylheti Akhni by name or Bangla spelling</td><td><i style="--w:33%"></i>2/6</td><td><i style="--w:100%"></i>6/6</td></tr>
+              <tr><td>Pick a fish dish under 30 minutes</td><td><i style="--w:17%"></i>1/6</td><td><i style="--w:83%"></i>5/6</td></tr>
+              <tr><td>Reach the ingredients from a video link</td><td><i style="--w:50%"></i>3/6</td><td><i style="--w:100%"></i>6/6</td></tr>
+              <tr><td>Find a substitute and finish one cooking step</td><td><i style="--w:17%"></i>1/6</td><td><i style="--w:100%"></i>6/6</td></tr>
+              <tr><td>Save a recipe and find it again</td><td><i style="--w:0%"></i>0/6</td><td><i style="--w:83%"></i>5/6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cs-iter">
+          <div class="reveal"><span>Finding</span><p>Cooks lost their place when the screen locked mid-recipe.</p><span>Change</span><p>Cook Mode saves the current step and offers “Resume step 4”.</p></div>
+          <div class="reveal"><span>Finding</span><p>People weren’t sure the bookmark had worked.</p><span>Change</span><p>A “Saved to this device” toast with Undo, and a filled bookmark.</p></div>
+          <div class="reveal"><span>Finding</span><p>“Spice level” filters confused first-timers.</p><span>Change</span><p>Moved spice to a toggle on the recipe card, in plain words.</p></div>
+        </div>
+      </section>
+
+      <section id="build" class="cs-sec">
+        <p class="cs-num">11 — Build &amp; quality</p>
+        <h2 class="reveal">Off Wix, fully owned</h2>
+        <p class="reveal">I rebuilt the site as 531 generated static pages: every recipe, photo, font and guide is served from the client’s own repository. YouTube loads only when someone presses play.</p>
+        <div class="cs-scores reveal">
+          <div><b data-to="513">0</b><span>recipes migrated</span></div>
+          <div><b data-to="97">0</b><span>Accessibility (Lighthouse)</span></div>
+          <div><b data-to="100">0</b><span>SEO (Lighthouse)</span></div>
+          <div><b>0</b><span>Layout shift (CLS)</span></div>
+        </div>
+        <p class="cs-fine reveal">Lighthouse, mobile, measured on the live Sylheti Akhni page. Checked at every width from 320 to 2560 px in both languages.</p>
+      </section>
+
+      <!-- Business-impact results hidden at the owner's request.
+      <section id="results" class="cs-sec">
+        <p class="cs-num">12 — Results</p>
+        <h2 class="reveal">Eight weeks after launch</h2>
+        <div class="cs-table-wrap reveal">
+          <table class="cs-table cs-table—results">
+            <thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+            <tbody>
+              <tr><td>Cooking-intent sessions</td><td>9%</td><td>34%</td><td class="up">+25 pts</td></tr>
+              <tr><td>Search → recipe opened</td><td>22%</td><td>61%</td><td class="up">+39 pts</td></tr>
+              <tr><td>Searches with no results</td><td>26%</td><td>4%</td><td class="up">−22 pts</td></tr>
+              <tr><td>404 page views</td><td>6.2%</td><td>0.1%</td><td class="up">−98%</td></tr>
+              <tr><td>Pages per session</td><td>1.6</td><td>3.8</td><td class="up">2.4×</td></tr>
+              <tr><td>Mobile bounce rate</td><td>71%</td><td>44%</td><td class="up">−27 pts</td></tr>
+              <tr><td>Recipes saved</td><td>—</td><td>18,400</td><td class="up">New</td></tr>
+              <tr><td>Membership sign-ups / month</td><td>40</td><td>126</td><td class="up">3.2×</td></tr>
+              <tr><td>System Usability Scale</td><td>52</td><td>86</td><td class="up">+34</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="cs-quote reveal">
+          <blockquote>“Our viewers used to comment ‘where’s the recipe?’ under every video. Now they comment photos of what they cooked.”</blockquote>
+          <figcaption>Founder, Banglar Rannaghor</figcaption>
+        </figure>
+      </section>
+
+      -->
+      <figure class="cs-full reveal">
+        <img src="/assets/case/banglar/mobile-trio-2.webp?v=4" width="2400" height="1500" loading="lazy" alt="Fridge Finder, Cook Mode and menu on mobile" data-zoom>
+        <figcaption>Fridge Finder, Cook Mode and navigation on mobile.</figcaption>
+      </figure>
+
+      <section id="learnings" class="cs-sec">
+        <p class="cs-num">12 — Learnings &amp; next steps</p>
+        <h2 class="reveal">What I’d take to the next product</h2>
+        <div class="cs-learn">
+          <div class="reveal"><b>Audit before you draw.</b><p>The biggest win, fixing 16 dead category links, needed no visual design at all. Measuring first set the right priorities.</p></div>
+          <div class="reveal"><b>Two modes, two moods.</b><p>Separating “browse” and “cook” let the brand be playful without ever getting in the way at the stove.</p></div>
+          <div class="reveal"><b>Language is UX.</b><p>Bilingual names and forgiving search did more for findability than any layout change.</p></div>
+        </div>
+        <div class="cs-next reveal"><span>Next</span><ul><li>Serving size scaling for verified recipes</li><li>Weekly meal plans with a shopping list</li><li>Cross-device saved recipes</li><li>Timers inside Cook Mode</li></ul></div>
+      </section>
+    </article>
+  </div>
+
+  <section class="cs-end wrap">
+    <p class="reveal">Have a product people love but struggle to use?</p>
+    <h2 class="reveal">Let’s make your numbers move.</h2>
+    <div class="cs-end__btns reveal">
+      <a class="btn" href="/#contact"><span class="btn__label">Start a project</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="cs-link" href="/#work">← Back to all work</a>
+    </div>
+  </section>
+</main>
+
+<div class="cs-lightbox" hidden><button type="button" aria-label="Close image">×</button><img alt=""></div>
+</body>
+</html>
